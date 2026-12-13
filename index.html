@@ -3,820 +3,921 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project-Based Learning: Designing and Building BMO Robot — Part 1 (Onshape 3D CAD)</title>
+  <title>Project-Based Learning: Designing and Building BMO Robot (v1.6 — 8 × 40-Min Onshape Curriculum)</title>
   <style>
     :root {
-      --bmo-teal: #3eb8a2;
-      --bmo-dark: #0f3a35;
-      --bmo-mint: #d8f8ee;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --red: #e12430;
-      --amber: #d97706;
-      --green: #16a34a;
-      --radius: 14px;
+      --bmo-teal: #3eb8a2; --bmo-dark: #0f3a35; --bmo-mint: #d8f8ee;
+      --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+      --border: #e2e8f0; --green: #16a34a; --radius: 14px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-    }
-    /* Hero Banner */
-    header.hero {
-      background: linear-gradient(135deg, #0f3a35 0%, #1c6b60 55%, #3eb8a2 100%);
-      color: #ffffff;
-      padding: 44px 24px 40px;
-      border-bottom: 5px solid #facc15;
-    }
-    .hero-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .badge {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.32);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-    .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
-      line-height: 1.2;
-    }
-    .hero p.subtitle {
-      margin: 0;
-      max-width: 780px;
-      font-size: 1.08rem;
-      color: #e2f9f2;
-    }
-    /* Layout */
-    .layout {
-      max-width: 1160px;
-      margin: 28px auto 64px;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-      gap: 28px;
-      align-items: start;
-    }
-    @media (max-width: 920px) {
-      .layout { grid-template-columns: 1fr; }
-      aside.sidebar { position: static !important; }
-    }
-    /* Sticky Sidebar */
-    aside.sidebar {
-      position: sticky;
-      top: 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
-    }
-    aside h3 {
-      margin: 0 0 10px;
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--bmo-dark);
-    }
-    .progress-wrap {
-      background: #e2e8f0;
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 6px 0 8px;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--bmo-teal), #16a34a);
-      transition: width 0.25s ease;
-    }
-    .progress-label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-    aside nav a {
-      display: block;
-      padding: 6px 10px;
-      margin: 2px 0;
-      border-radius: 8px;
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-    aside nav a:hover {
-      background: var(--bmo-mint);
-      color: var(--bmo-dark);
-    }
-    .legend {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 0.84rem;
-    }
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 6px 0;
-    }
-    .dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-    /* Main Cards */
-    section.card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
-    }
-    section.card h2 {
-      margin: 0 0 12px;
-      font-size: 1.45rem;
-      color: var(--bmo-dark);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .phase-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: var(--bmo-mint);
-      color: var(--bmo-dark);
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid #8de2cb;
-    }
-    .tip-box {
-      background: #fef9c3;
-      border-left: 5px solid #eab308;
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin: 16px 0;
-      font-size: 0.96rem;
-    }
-    .info-box {
-      background: #ecfdf5;
-      border-left: 5px solid var(--bmo-teal);
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin: 16px 0;
-      font-size: 0.96rem;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 14px 0;
-      font-size: 0.93rem;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: left;
-    }
-    th {
-      background: #f1f5f9;
-      color: var(--bmo-dark);
-      font-weight: 700;
-    }
-    /* Reference 2-col image grid */
-    .ref-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin: 16px 0;
-    }
-    figure {
-      margin: 0;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-    figure img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 8px;
-      cursor: zoom-in;
-      display: block;
-      margin: 0 auto;
-    }
-    figcaption {
-      margin-top: 8px;
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-    /* Step Card */
-    .step-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin: 18px 0;
-      background: #fcfefe;
-    }
-    .step-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .step-title {
-      margin: 0;
-      font-size: 1.15rem;
-      color: var(--bmo-dark);
-    }
-    .done-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--bmo-dark);
-      background: var(--bmo-mint);
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .done-toggle input {
-      accent-color: var(--green);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-    .step-card.completed {
-      border-color: #86efac;
-      background: #f0fdf4;
-    }
-    .step-card ol {
-      margin: 8px 0 14px;
-      padding-left: 22px;
-    }
-    .step-card li {
-      margin: 5px 0;
-    }
-    code.param {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #f59e0b;
-      padding: 1px 7px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.92em;
-    }
-    kbd {
-      background: #1e293b;
-      color: #ffffff;
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-size: 0.84em;
-      font-weight: 600;
-    }
-    .shot-wrap img {
-      width: 100%;
-      border-radius: 10px;
-      border: 2px solid #cbd5e1;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-      cursor: zoom-in;
-    }
-    /* Lightbox */
-    #lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.9);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      padding: 20px;
-      cursor: zoom-out;
-    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.62; }
+    header.hero { background: linear-gradient(135deg, #0f3a35 0%, #1b655a 55%, #3eb8a2 100%); color: #fff; padding: 34px 22px 26px; border-bottom: 5px solid #facc15; }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32); padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+    .badge.v16 { background: #facc15; color: #0f172a; border-color: #fde047; font-weight: 800; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; }
+    .hero p.subtitle { margin: 0 0 18px; max-width: 860px; color: #e2f9f2; font-size: 1.01rem; }
+    .lesson-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tab-btn { background: rgba(15,23,42,0.38); color: #fff; border: 2px solid rgba(255,255,255,0.3); padding: 8px 13px; border-radius: 10px; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all .18s; }
+    .tab-btn:hover { background: rgba(255,255,255,0.2); }
+    .tab-btn.active { background: #fff; color: var(--bmo-dark); border-color: #fff; }
+
+    .layout { max-width: 1180px; margin: 24px auto 64px; padding: 0 18px; display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 24px; align-items: start; }
+    @media (max-width: 940px) { .layout { grid-template-columns: 1fr; } aside.sidebar { position: static !important; } }
+    aside.sidebar { position: sticky; top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: 0 4px 16px rgba(15,23,42,0.05); }
+    aside h3 { margin: 0 0 8px; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bmo-dark); }
+    .progress-wrap { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--bmo-teal), var(--green)); transition: width .25s; }
+    .progress-label { font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+    aside nav a { display: block; padding: 6px 9px; margin: 2px 0; border-radius: 8px; text-decoration: none; color: var(--ink); font-size: 0.86rem; font-weight: 500; }
+    aside nav a:hover, aside nav a.active { background: var(--bmo-mint); color: var(--bmo-dark); font-weight: 700; }
+    .legend { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+    .legend-item { display: flex; align-items: center; gap: 7px; margin: 5px 0; color: var(--ink); }
+    .dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+    .lesson-pane { display: none; }
+    .lesson-pane.active { display: block; }
+    section.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    section.card h2 { margin: 0 0 12px; font-size: 1.35rem; color: var(--bmo-dark); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .phase-pill { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; background: var(--bmo-mint); color: var(--bmo-dark); padding: 3px 10px; border-radius: 999px; border: 1px solid #8de2cb; }
+    .phase-pill.gold { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .std-line { font-size: 0.9rem; color: var(--muted); margin: 8px 0 12px; }
+    details.pacing-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+    details.pacing-box summary { cursor: pointer; font-weight: 700; color: var(--bmo-dark); }
+
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .tool-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; border-radius: 10px; padding: 12px 14px; }
+    .tool-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .shortcut { background: #1e293b; color: #fff; padding: 2px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; }
+    .tool-fn, .tool-use { margin: 4px 0; font-size: 0.88rem; }
+
+    .output-card, .output-banner { background: #f0fdf4 !important; border: 2px solid #4ade80 !important; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
+    .output-tag { display: inline-block; background: #16a34a; color: #fff; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .output-cap, .output-banner p { margin: 10px 0 0; font-size: 0.92rem; color: #14532d; font-weight: 600; }
+    .output-banner img { width: 100%; border-radius: 10px; cursor: zoom-in; }
+
+    .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    figure { margin: 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center; }
+    figure img { max-width: 100%; height: auto; border-radius: 8px; cursor: zoom-in; display: block; margin: 0 auto; }
+    figcaption { margin-top: 6px; font-size: 0.8rem; color: var(--muted); }
+
+    .step-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 16px 0; background: #fcfefe; }
+    .step-card.completed { border-color: #86efac; background: #f0fdf4; }
+    .step-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .step-title { margin: 0; font-size: 1.12rem; color: var(--bmo-dark); }
+    .done-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 700; color: var(--bmo-dark); background: var(--bmo-mint); padding: 4px 11px; border-radius: 999px; cursor: pointer; }
+    .done-toggle input { accent-color: var(--green); width: 16px; height: 16px; }
+    .shot-wrap img { width: 100%; border-radius: 10px; border: 2px solid #94a3b8; box-shadow: 0 6px 18px rgba(15,23,42,0.1); cursor: zoom-in; display: block; }
+    .step-body h4 { margin: 14px 0 6px; font-size: 0.94rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--bmo-dark); }
+    .step-body ol { margin: 4px 0 10px; padding-left: 22px; }
+    .step-body li { margin: 4px 0; font-size: 0.96rem; }
+
+    table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; }
+    th { background: #f1f5f9; color: var(--bmo-dark); font-weight: 700; }
+    code.param { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 0.9em; }
+
+    .exit-list { padding-left: 20px; }
+    .exit-list li { margin: 6px 0; }
+    .cta-row { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .cta-btn { background: var(--bmo-dark); color: #fff; border: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 0.94rem; cursor: pointer; }
+    .cta-btn:hover { background: #1c6b60; }
+
+    #lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 18px; cursor: zoom-out; }
     #lightbox.open { display: flex; }
-    #lightbox img {
-      max-width: 96vw;
-      max-height: 92vh;
-      border-radius: 10px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      padding: 24px 16px 44px;
-    }
+    #lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+    footer { text-align: center; color: var(--muted); font-size: 0.86rem; padding: 20px 16px 40px; }
   </style>
 </head>
 <body>
-
 <header class="hero">
   <div class="hero-inner">
     <div class="badge-row">
-      <span class="badge">Project-Based Learning (PBL)</span>
-      <span class="badge">Part 1: 3D CAD Design in Onshape</span>
-      <span class="badge">45-Minute STEM Lesson</span>
-      <span class="badge">100% Beginner CAD — No Coding</span>
+      <span class="badge v16">Version 1.6 — Official Curriculum</span>
+      <span class="badge">8 × 40-Minute STEM Lessons</span>
+      <span class="badge">3-Part M3 Screw Body</span>
+      <span class="badge">Zero-Support 3D Printing</span>
+      <span class="badge">16:9 YouTube-Ready Slides</span>
     </div>
-    <h1>Designing and Building BMO Robot</h1>
+    <h1>Project-Based Learning: Designing and Building BMO Robot</h1>
     <p class="subtitle">
-      Learn how real engineers measure electronic parts, apply 3D-printing clearance, design a simple hollow BMO shell and separate glue-on decorative buttons in Onshape, and export print-ready STL files.
+      Start from zero in Onshape! Every lesson spotlights 1–2 CAD tools, shows the finished Target Output first, and walks through clean 16:9 screenshots (max 2 callouts per frame) paired with numbered steps and exact Parameter Tables.
     </p>
+    <div class="lesson-tabs" role="tablist"><button class="tab-btn active" data-target="lesson-1">L1: Measure &amp; Setup</button><button class="tab-btn" data-target="lesson-2">L2: Center Body &amp; M3</button><button class="tab-btn" data-target="lesson-3">L3: Cradle, Ports &amp; Sockets</button><button class="tab-btn" data-target="lesson-4">L4: Front Plate Base</button><button class="tab-btn" data-target="lesson-5">L5: Keys &amp; Screen Frame</button><button class="tab-btn" data-target="lesson-6">L6: Classic Back Cover</button><button class="tab-btn" data-target="lesson-7">L7: Keys, BMO &amp; Limbs</button><button class="tab-btn" data-target="lesson-8">L8: Export &amp; Assemble</button></div>
   </div>
 </header>
 
 <div class="layout">
   <aside class="sidebar">
-    <h3>Lesson Progress</h3>
+    <h3>Course Progress</h3>
     <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-    <div class="progress-label" id="progressLabel">0 / 15 Steps Completed</div>
-
-    <nav>
-      <a href="#overview">STEM Standards &amp; Pacing</a>
-      <a href="#explore">1. Measure Real Parts (8 min)</a>
-      <a href="#explain">2. Onshape 5 Core Tools (5 min)</a>
-      <a href="#part-a">3A. Document &amp; Millimeters</a>
-      <a href="#part-b">3B. Main BMO Body (Steps 3–6)</a>
-      <a href="#part-c">3C. Simple Inside &amp; Vents (7–11)</a>
-      <a href="#part-d">3D. Simple Back Cover (Step 12)</a>
-      <a href="#part-e">3E. Glue-On Buttons (Steps 13–14)</a>
-      <a href="#part-f">3F. Export STL &amp; Glue Guide</a>
-      <a href="#evaluate">4. Self-Check &amp; Rubric</a>
-      <a href="#sources">Image Sources</a>
-    </nav>
-
+    <div class="progress-label" id="progressLabel">0 / 21 Steps Completed</div>
+    <nav id="sideNav"><a href="#lesson-1" data-lesson="lesson-1">Lesson 1: Measure &amp; Setup</a><a href="#lesson-2" data-lesson="lesson-2">Lesson 2: Center Body &amp; M3</a><a href="#lesson-3" data-lesson="lesson-3">Lesson 3: Cradle, Ports &amp; Sockets</a><a href="#lesson-4" data-lesson="lesson-4">Lesson 4: Front Plate Base</a><a href="#lesson-5" data-lesson="lesson-5">Lesson 5: Keys &amp; Screen Frame</a><a href="#lesson-6" data-lesson="lesson-6">Lesson 6: Classic Back Cover</a><a href="#lesson-7" data-lesson="lesson-7">Lesson 7: Keys, BMO &amp; Limbs</a><a href="#lesson-8" data-lesson="lesson-8">Lesson 8: Export &amp; Assemble</a></nav>
     <div class="legend">
-      <strong>Screenshot Highlight Key</strong>
+      <strong>YouTube Slide Color Key</strong>
+      <div class="legend-item"><span class="dot" style="background:#16a34a"></span> Green = Target Output / ✓</div>
       <div class="legend-item"><span class="dot" style="background:#e12430"></span> Red = Where to <strong>Click</strong></div>
-      <div class="legend-item"><span class="dot" style="background:#f59e0b"></span> Gold = <strong>Numbers</strong> to type</div>
-      <div class="legend-item"><span class="dot" style="background:#16a34a"></span> Green = Click <strong>Checkmark ✓</strong></div>
-      <p style="margin:10px 0 0;color:#64748b;font-size:0.79rem;">Tip: Click any screenshot to zoom in full-screen!</p>
+      <div class="legend-item"><span class="dot" style="background:#f59e0b"></span> Gold = <strong>Numbers</strong> to Type</div>
+      <p style="margin:8px 0 0;">Click any 16:9 slide to zoom full-screen!</p>
     </div>
   </aside>
 
   <main>
-    <!-- OVERVIEW -->
-    <section class="card" id="overview">
-      <h2><span class="phase-pill">Engage • 5 min</span> STEM Lesson Overview &amp; Pacing</h2>
-      <p>
-        Every working robot needs a custom body to protect its electronics and bring its character to life.
-        In <strong>Part 1</strong> of this Project-Based Learning unit, you will design a beginner-friendly,
-        3D-printable <strong>BMO Robot enclosure</strong> in <strong>Onshape</strong> using only simple shapes—with
-        a clean hollow interior for your electronics and separate decorative buttons that you glue on after printing.
-      </p>
-      <table>
-        <thead>
-          <tr><th>Time</th><th>5E STEM Phase</th><th>What You Will Do</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>0:00 – 0:05</strong> (5 min)</td><td><strong>Engage</strong></td><td>Inspect the real robot parts and define the design criteria &amp; constraints.</td></tr>
-          <tr><td><strong>0:05 – 0:13</strong> (8 min)</td><td><strong>Explore</strong></td><td>Measure the Raspberry Pi 3, 3.5" screen, and Ø 80 mm speakerphone + add clearance.</td></tr>
-          <tr><td><strong>0:13 – 0:18</strong> (5 min)</td><td><strong>Explain</strong></td><td>Learn Onshape's 5 essential tools: Sketch, Dimension, Extrude, Fillet, and Shell.</td></tr>
-          <tr><td><strong>0:18 – 0:40</strong> (22 min)</td><td><strong>Elaborate</strong></td><td>Build BMO step by step in Onshape (Body, Cutouts, Ring, Cover, Separate Buttons, STL).</td></tr>
-          <tr><td><strong>0:40 – 0:45</strong> (5 min)</td><td><strong>Evaluate</strong></td><td>Verify dimensions against the checklist and reflect using the STEM design rubric.</td></tr>
-        </tbody>
-      </table>
-      <div class="info-box">
-        <strong>STEM Standards Alignment:</strong> NGSS <strong>MS-ETS1-1</strong> (Define criteria &amp; constraints),
-        <strong>MS-ETS1-2</strong> (Evaluate design solutions), <strong>MS-ETS1-4</strong> (Develop models for testing),
-        and ISTE Innovative Designer <strong>1.4a &amp; 1.4d</strong>.
-      </div>
-    </section>
+    <div id="lesson-1" class="lesson-pane active">
+      <section class="card">
+        <h2><span class="phase-pill">Lesson 1 of 8 • 40 Minutes</span> Measuring Real Hardware, Tolerances &amp; Onshape Setup</h2>
+        <p>Before clicking a single 3D CAD button, engineers measure real electronics in millimeters, read official datasheets, apply 3D-printing clearance (+1 to +2 mm), and configure a millimeter workspace in Onshape.</p>
+        <p class="std-line"><strong>Workspace:</strong> <code>Setup &amp; Workspace</code> &nbsp;|&nbsp; <strong>STEM Standards:</strong> NGSS MS-ETS1-1 (Define Criteria &amp; Constraints) • ISTE 1.4a</p>
+        <details class="pacing-box">
+          <summary>View 40-Minute 5E STEM Pacing Guide</summary>
+          <table><thead><tr><th>Time</th><th>5E Phase</th><th>Activity</th></tr></thead><tbody><tr><td><strong>0:00 – 0:06 (6 min)</strong></td><td><strong>Engage</strong></td><td>Explore our 3-part M3 screw BMO architecture (Front Plate + Center Body + Back Cover) and see why the speakerphone faces backward.</td></tr><tr><td><strong>0:06 – 0:18 (12 min)</strong></td><td><strong>Explore</strong></td><td>Measure real parts using a ruler/digital caliper and read the official LCDWIKI MPI3508 blueprint + Kaysuda SP100U specs.</td></tr><tr><td><strong>0:18 – 0:24 (6 min)</strong></td><td><strong>Explain</strong></td><td>Learn the Golden Rule of 3D Printing (Clearance/Tolerance) and explore Onshape&#x27;s document setup &amp; View Cube navigation.</td></tr><tr><td><strong>0:24 – 0:35 (11 min)</strong></td><td><strong>Elaborate</strong></td><td>Create your Onshape document &#x27;BMO Robot v1.6&#x27; and lock Workspace Units to Millimeter (mm).</td></tr><tr><td><strong>0:35 – 0:40 (5 min)</strong></td><td><strong>Evaluate</strong></td><td>Complete the measurement conversion check and verify millimeter units are active.</td></tr></tbody></table>
+        </details>
+      </section>
 
-    <!-- EXPLORE: MEASURING PARTS -->
-    <section class="card" id="explore">
-      <h2><span class="phase-pill">Explore • 8 min</span> Step 0: How to Get the Dimensions of Your Parts</h2>
-      <p>
-        Before opening 3D CAD, engineers gather <strong>real measurements in millimeters (mm)</strong> in two ways:
-        <strong>(1) physically measuring</strong> with a ruler or digital caliper, and <strong>(2) reading the manufacturer's datasheet</strong>.
-      </p>
+      <section class="card">
+        <h2><span class="phase-pill" style="background:#dbeafe;color:#1e3a8a;border-color:#93c5fd;">Tool Spotlight</span> Onshape Tools Taught in Lesson 1</h2>
+        <div class="tool-grid"><div class="tool-card">
+          <div class="tool-head"><strong>Create -&gt; Document</strong><span class="shortcut">Top-left blue button</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Creates a new cloud-saved 3D CAD project container holding multiple Part Studios and Assemblies.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Holds all 5 Part Studios of our BMO Robot v1.6 inside one organized project.</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>Workspace Units</strong><span class="shortcut">Document Menu (☰)</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Sets the measurement system (Millimeter, Inch, Degree) for every sketch and extrude.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Locks our entire BMO project to Millimeter (mm) so every 3D-printed part matches our real electronics.</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>View Cube &amp; Fit (F)</strong><span class="shortcut">Top-right cube / Key F</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Rotates the 3D camera (Front, Top, Right, Isometric Shift+7) and centers your model on screen.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Lets you inspect inside, back, and side walls smoothly while designing.</p>
+        </div></div>
+      </section>
 
-      <div class="ref-grid">
-        <figure>
-          <img src="images/ref_digital_caliper.jpg" alt="Digital caliper measuring in millimeters" />
-          <figcaption><strong>Measuring with a Digital Caliper:</strong> Always zero (0.00) and switch to <strong>mm</strong>. Measure outermost width, height, thickness, and full diameter (Ø).<br />Source: <a href="https://commons.wikimedia.org/wiki/File:Digital_caliper.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-        </figure>
-        <figure>
-          <img src="images/ref_raspberry_pi_3.png" alt="Raspberry Pi 3 board" />
-          <figcaption><strong>Raspberry Pi 3:</strong> Standard board size is <code>85.0 × 56.0 mm</code> (about <code>17 mm</code> tall with USB ports).<br />Source: <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_3_(24651527564).png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption>
-        </figure>
-      </div>
+      <section class="card output-card">
+        <div class="output-tag">TARGET OUTPUT PREVIEW — Know What You Are Designing Before You Click!</div>
+        <div class="shot-wrap"><img src="images/00_three_part_m3_architecture.png" alt="Lesson 1 Target Output" /></div>
+        <p class="output-cap">Target Course Architecture: 3-Part M3 Screw Body (3.5 mm Front + 51 mm Center + 3.5 mm Back = 58 mm Slim Depth), Rear-Facing Vertical SP100U Speakerphone, and Peg-Mounted Sitting Limbs.</p>
+      </section>
 
-      <div class="tip-box">
-        <strong>The Golden Rule of 3D Printing (Clearance / Tolerance):</strong>
-        3D-printed plastic shrinks slightly as it cools. Never design a hole the exact same size as your part—always add
-        <strong>+1 mm to +2 mm of extra space</strong> so real components fit smoothly!
-      </div>
+      
+        <section class="card">
+          <h2><span class="phase-pill">Explore</span> Real Hardware Photos &amp; Official MPI3508 Blueprint</h2>
+          <div class="ref-grid">
+            <figure><img src="images/ref_digital_caliper.jpg" alt="Digital Caliper" /><figcaption><strong>Digital Caliper (mm)</strong> — Source: <a href="https://commons.wikimedia.org/wiki/File:Digital_caliper.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+            <figure><img src="images/ref_raspberry_pi_3.png" alt="Raspberry Pi 3" /><figcaption><strong>Raspberry Pi 3 (85 × 56 mm)</strong> — Source: <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_3_(24651527564).png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+            <figure><img src="images/ref_mpi3508_display.jpg" alt="MPI3508 Display" /><figcaption><strong>MPI3508 3.5" HDMI Display-B V1.2</strong> (73.44 × 48.96 mm active screen)</figcaption></figure>
+            <figure><img src="images/ref_kaysuda_sp100u.jpg" alt="Kaysuda SP100U" /><figcaption><strong>Kaysuda SP100U Speakerphone</strong> (Ø 80 × 32 mm, rear-facing vertical mount)</figcaption></figure>
+          </div>
+          <figure style="margin-top:14px;">
+            <img src="images/ref_mpi3508_blueprint.png" alt="Official MPI3508 Mechanical Drawing" />
+            <figcaption><strong>Official LCDWIKI MPI3508 Mechanical Blueprint</strong> (<a href="http://www.lcdwiki.com/3.5inch_HDMI_Display-B" target="_blank" rel="noopener">LCD-Wiki</a>): confirms <code>56.0 mm</code> main PCB vs. <code>60.60 mm</code> across the four <code>2.3 mm</code> blue tabs!</figcaption>
+          </figure>
+        </section>
+      
+        <section class="card">
+          <h2><span class="phase-pill gold">Group A — Hardware Measurements &amp; Clearance Sheet</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 1.1 — Read Real Hardware Dimensions &amp; Apply Clearance</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/00_measuring_hardware_guide.png" alt="Step 1.1" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Always measure physical electronics in millimeters (mm) using a digital caliper (zeroed at 0.00 mm) or millimeter ruler.</li><li>Read the official MPI3508 blueprint carefully: the main PCB is 85.51 x 56.0 mm, while the 4 blue side tabs extend the outer width to 60.60 mm!</li><li>Add +1.0 to +2.0 mm of 3D-printing clearance to every opening and holder so plastic shrinkage never blocks your hardware.</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Raspberry Pi 3 PCB</strong></td><td><code class='param'>85.0 x 56.0 mm</code></td><td>Standard board footprint (~17 mm tall with USB/LAN ports)</td></tr><tr><td><strong>MPI3508 Display Body</strong></td><td><code class='param'>85.51 x 56.0 mm (60.60 mm w/ tabs)</code></td><td>Active viewing screen (AA) is 73.44 x 48.96 mm -&gt; Cutout 75 x 50 mm</td></tr><tr><td><strong>Kaysuda SP100U</strong></td><td><code class='param'>Ø 80.0 x 32.0 mm</code></td><td>Stands vertically facing BACK -&gt; Cradle slot 82 x 34 mm (+2 mm)</td></tr><tr><td><strong>M3 Fasteners (8x)</strong></td><td><code class='param'>Ø 3.4 mm clear / Ø 2.8 mm pilot</code></td><td>Covers get clearance holes; Center Body gets tight pilot holes</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
+        <section class="card">
+          <h2><span class="phase-pill gold">Group B — Create Your Onshape Document &amp; Lock Millimeters</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 1.2 — Create a New Onshape Document</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l1_01_create_doc.png" alt="Step 1.2" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Open cad.onshape.com and sign in with your own student account.</li><li>Click the blue Create button in the top-left corner.</li><li>Click Document..., type &#x27;BMO Robot v1.6&#x27;, and click Create.</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Document Name</strong></td><td><code class='param'>BMO Robot v1.6</code></td><td>Main cloud project holding all 5 Part Studios</td></tr><tr><td><strong>Starting Tab</strong></td><td><code class='param'>Part Studio 1</code></td><td>Where we build the open-tube Center Body in Lessons 2–3</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 1.3 — Set Workspace Units to Millimeter (mm)</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l1_02_units_mm.png" alt="Step 1.3" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Click the top-left document menu (☰) beside the Onshape logo and select Workspace units...</li><li>Change Length default unit to Millimeter.</li><li>Click the Green Checkmark (✓) to save.</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Length Default Unit</strong></td><td><code class='param'>Millimeter</code></td><td>Matches digital calipers, datasheets, and 3D slicers</td></tr><tr><td><strong>Angle Default Unit</strong></td><td><code class='param'>Degree</code></td><td>Standard angles for tilted arms and fillets</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
 
-      <figure style="margin:16px 0;">
-        <img src="images/00_measuring_hardware_guide.png" alt="Hardware measurement and CAD clearance diagram" />
-        <figcaption>How real measurements from the MPI3508 datasheet (<a href="http://www.lcdwiki.com/3.5inch_HDMI_Display-B" target="_blank" rel="noopener">LCD-Wiki</a>) and Kaysuda SP100U translate into our Onshape dimensions.</figcaption>
-      </figure>
+      <section class="card">
+        <h2><span class="phase-pill">Evaluate</span> Lesson 1 Exit Verification Checklist</h2>
+        <ul class="exit-list"><li>I can explain why 3D-printed holes need +1 to +2 mm of clearance.</li><li>I know why the MPI3508 inside holder uses 61.5 mm height (clears the 60.60 mm blue tabs).</li><li>My Onshape document &#x27;BMO Robot v1.6&#x27; is created and set to Millimeter (mm).</li></ul>
+        <div class="cta-row"><button class="cta-btn" data-jump="lesson-2">Continue to Lesson 2 →</button></div>
+      </section>
+    </div>
+    <div id="lesson-2" class="lesson-pane">
+      <section class="card">
+        <h2><span class="phase-pill">Lesson 2 of 8 • 40 Minutes</span> Open Center Body Frame &amp; 4 Continuous M3 Screw Posts</h2>
+        <p>Build the slim 51 mm deep open-tube Center Body with 4 continuous corner M3 screw bosses in a single clean Extrude—zero Shell errors and zero printing supports!</p>
+        <p class="std-line"><strong>Workspace:</strong> <code>Part Studio 1</code> &nbsp;|&nbsp; <strong>STEM Standards:</strong> NGSS MS-ETS1-4 (Develop 3D Model) • ISTE 1.4a</p>
+        <details class="pacing-box">
+          <summary>View 40-Minute 5E STEM Pacing Guide</summary>
+          <table><thead><tr><th>Time</th><th>5E Phase</th><th>Activity</th></tr></thead><tbody><tr><td><strong>0:00 – 0:05 (5 min)</strong></td><td><strong>Engage</strong></td><td>Inspect the Target Output: why does a 51 mm Center Body + 3.5 mm Front + 3.5 mm Back equal our exact 58 mm slim BMO?</td></tr><tr><td><strong>0:05 – 0:11 (6 min)</strong></td><td><strong>Explain</strong></td><td>Tool Spotlight: 2D Sketch, Center Point Rectangle (R), Circle (C), Dimension (D), Extrude (Shift+E), and Fillet (Shift+F).</td></tr><tr><td><strong>0:11 – 0:34 (23 min)</strong></td><td><strong>Elaborate</strong></td><td>Sketch the 136x180 outer &amp; 129x173 inner walls, add 4 corner M3 bosses, Extrude 51 mm, and Fillet 7 mm outer corners.</td></tr><tr><td><strong>0:34 – 0:40 (6 min)</strong></td><td><strong>Evaluate</strong></td><td>Hide default planes (P), verify Parts (1) with 4 clean Ø 2.8 mm corner pilot holes, and complete the exit check.</td></tr></tbody></table>
+        </details>
+      </section>
 
-      <table>
-        <thead>
-          <tr><th>Part</th><th>Real Measured Size</th><th>+ Clearance</th><th>CAD Design Number</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>BMO Main Body</strong></td><td>Must hold Pi 3 + Screen + SP100U + wires</td><td>Roomy inside, 3.5 mm walls</td><td><code class="param">136 × 92 × 172 mm</code></td></tr>
-          <tr><td><strong>Front Screen Cutout</strong></td><td>73.4 × 49.0 mm active screen (MPI3508)</td><td>+1.5 mm viewing margin</td><td><code class="param">75 × 50 mm</code> (101 mm up)</td></tr>
-          <tr><td><strong>Bottom Speaker Ring</strong></td><td>Ø 80 × 32 mm Kaysuda SP100U</td><td>+2 mm drop-in slip fit</td><td><code class="param">Ø 82 mm</code> inner / <code class="param">Ø 88 mm</code> outer</td></tr>
-          <tr><td><strong>Simple Back Cover</strong></td><td>129 × 165 mm open rear frame</td><td>-1 mm clearance</td><td><code class="param">128 × 164 × 3.5 mm</code></td></tr>
-          <tr><td><strong>Decorative Front Keys</strong></td><td>Printed separately &amp; glued on front</td><td>Flat 4 mm pieces</td><td>6 separate shapes, <code class="param">4 mm</code> thick</td></tr>
-        </tbody>
-      </table>
-    </section>
+      <section class="card">
+        <h2><span class="phase-pill" style="background:#dbeafe;color:#1e3a8a;border-color:#93c5fd;">Tool Spotlight</span> Onshape Tools Taught in Lesson 2</h2>
+        <div class="tool-grid"><div class="tool-card">
+          <div class="tool-head"><strong>Sketch + Center Point Rectangle</strong><span class="shortcut">Toolbar Sketch / Key R</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Creates a 2D drawing on a flat plane and draws a rectangle perfectly centered on the Origin.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Draws both our 136x180 mm outer shell and 129x173 mm inner cutout symmetrically.</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>Center Point Circle &amp; Dimension</strong><span class="shortcut">Key C / Key D</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Draws circles and locks every edge and diameter to exact millimeter values.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Places our 4 continuous Ø 11 mm corner screw bosses and Ø 2.8 mm M3 pilot holes.</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>Extrude (New) &amp; Fillet</strong><span class="shortcut">Shift + E / Shift + F</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Pushes a 2D sketch into a 3D solid, then rounds sharp corners smoothly.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Extrudes the 51 mm open center frame in one step and rounds the 4 outer edges to 7 mm.</p>
+        </div></div>
+      </section>
 
-    <!-- EXPLAIN -->
-    <section class="card" id="explain">
-      <h2><span class="phase-pill">Explain • 5 min</span> The 5 Beginner Onshape Tools You Need</h2>
-      <ul>
-        <li><strong>Sketch:</strong> Draw 2D shapes (rectangles, circles, triangles) on a flat plane or part face.</li>
-        <li><strong>Dimension (<kbd>D</kbd>):</strong> Lock lines and circles to exact millimeter sizes.</li>
-        <li><strong>Extrude (<kbd>Shift</kbd>+<kbd>E</kbd>):</strong> Turn 2D into 3D—use <strong>New / Add</strong> to build up, or <strong>Remove</strong> to cut holes.</li>
-        <li><strong>Fillet (<kbd>Shift</kbd>+<kbd>F</kbd>):</strong> Smooth sharp corners into cute rounded edges.</li>
-        <li><strong>Shell:</strong> Hollow out an entire solid block in one click by picking a face to open!</li>
-      </ul>
-    </section>
+      <section class="card output-card">
+        <div class="output-tag">TARGET OUTPUT PREVIEW — Know What You Are Designing Before You Click!</div>
+        <div class="shot-wrap"><img src="images/l2_04_body_output.png" alt="Lesson 2 Target Output" /></div>
+        <p class="output-cap">Lesson 2 Target Output — Slim 136 x 51 x 180 mm Open Center Body with 3.5 mm walls, 7 mm rounded corners, and 4 continuous M3 corner screw posts!</p>
+      </section>
 
-    <!-- ELABORATE: PART A -->
-    <section class="card" id="part-a">
-      <h2><span class="phase-pill">Elaborate • Part A</span> Setup Document &amp; Millimeters</h2>
+      
+      
+        <section class="card">
+          <h2><span class="phase-pill gold">Group A — Sketch the Hollow Wall Profile &amp; 4 M3 Corner Posts</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 2.1 — Sketch Outer (136 x 180 mm) &amp; Inner (129 x 173 mm) Rectangles</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l2_01_body_sketch_rects.png" alt="Step 2.1" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Click Sketch, choose the Front plane in the Features list, and press N (Normal view) then F (Fit).</li><li>Select Center point rectangle (R), click the Origin dot, drag out, and type 136 [Enter] then 180 [Enter].</li><li>Draw a second Center point rectangle (R) from the Origin: type 129 [Enter] then 173 [Enter] (leaving exact 3.5 mm walls!).</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Sketch Plane</strong></td><td><code class='param'>Front Plane</code></td><td>Lets the open tube extrude straight front-to-back</td></tr><tr><td><strong>Outer Width x Height</strong></td><td><code class='param'>136 x 180 mm</code></td><td>Matches Front Plate &amp; Back Cover outer outline</td></tr><tr><td><strong>Inner Width x Height</strong></td><td><code class='param'>129 x 173 mm</code></td><td>Creates sturdy 3.5 mm walls all around</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 2.2 — Add 4 Continuous M3 Corner Screw Bosses Inside Sketch 1</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l2_02_body_sketch_m3_corners.png" alt="Step 2.2" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Still inside Sketch 1, select Center point circle (C).</li><li>Near each of the 4 inside corners, draw two concentric circles: Ø 11 mm outer boss and Ø 2.8 mm inner M3 pilot hole.</li><li>Use Dimension (D) to lock every corner circle center 8.5 mm from both nearest outer edges, then click Green Checkmark (✓).</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Corner Boss Outer Dia</strong></td><td><code class='param'>Ø 11.0 mm</code></td><td>Strong plastic ring tucked cleanly inside each corner</td></tr><tr><td><strong>M3 Pilot Hole Dia</strong></td><td><code class='param'>Ø 2.8 mm</code></td><td>Allows M3 screws to bite cleanly from BOTH front and back!</td></tr><tr><td><strong>Corner Inset (X &amp; Y)</strong></td><td><code class='param'>8.5 mm from outer edges</code></td><td>Matches the exact 8.5 mm inset on Front Plate &amp; Back Cover</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
+        <section class="card">
+          <h2><span class="phase-pill gold">Group B — Extrude 51 mm Deep &amp; Add 7 mm Outer Corner Fillets</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 2.3 — Extrude Center Body (51 mm) &amp; Fillet Outer Edges (7 mm)</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l2_03_body_extrude_51mm.png" alt="Step 2.3" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Press Shift+7 (Isometric), click Extrude (Shift+E), and select ONLY the 3.5 mm wall border + 4 corner boss rings (leave the big center opening AND the 4 tiny Ø 2.8 mm holes open!).</li><li>Type Depth = 51 mm and click Green Checkmark (✓). Press P to hide default planes.</li><li>Click Fillet (Shift+F), set Radius = 7 mm, click all 4 long front-to-back outer corner edges, and click ✓!</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Extrude Mode / Depth</strong></td><td><code class='param'>New / 51.0 mm</code></td><td>3.5 Front + 51.0 Center + 3.5 Back = 58.0 mm slim BMO</td></tr><tr><td><strong>Outer Edge Fillet</strong></td><td><code class='param'>7.0 mm (4 outer edges)</code></td><td>Smooth iconic BMO corners + leaves wide flat side walls</td></tr><tr><td><strong>Resulting Parts</strong></td><td><code class='param'>Parts (1)</code></td><td>Single unified solid open frame</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
 
-      <article class="step-card" data-step="1">
-        <div class="step-header">
-          <h3 class="step-title">Step 1 — Create a New Onshape Document</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Sign in at <a href="https://cad.onshape.com" target="_blank" rel="noopener">cad.onshape.com</a> using your own account.</li>
-          <li>Click the blue <strong>Create</strong> button (top-left), then click <strong>Document...</strong>.</li>
-          <li>Name your project <code class="param">BMO Robot - Design</code> and click <strong>Create</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_01_create_document.png" alt="Step 1 Create Document in Onshape" /></div>
-      </article>
+      <section class="card">
+        <h2><span class="phase-pill">Evaluate</span> Lesson 2 Exit Verification Checklist</h2>
+        <ul class="exit-list"><li>My Center Body is 136 x 51 x 180 mm with 7 mm rounded outer corners.</li><li>All 4 continuous corner posts have clean Ø 2.8 mm M3 pilot holes open from both front and back.</li><li>Parts list shows exactly Parts (1) with zero red errors.</li></ul>
+        <div class="cta-row"><button class="cta-btn" data-jump="lesson-3">Continue to Lesson 3 →</button></div>
+      </section>
+    </div>
+    <div id="lesson-3" class="lesson-pane">
+      <section class="card">
+        <h2><span class="phase-pill">Lesson 3 of 8 • 40 Minutes</span> Vertical Speaker Cradle, Pi Ports, Recessed BMO &amp; Peg Sockets</h2>
+        <p>Transform the empty Center Body into a functional robotics frame: add the vertical Kaysuda SP100U floor cradle, open the right-side Pi USB/LAN port, carve zero-support 1 mm recessed B M O pockets, and drill circular arm &amp; leg peg sockets!</p>
+        <p class="std-line"><strong>Workspace:</strong> <code>Part Studio 1</code> &nbsp;|&nbsp; <strong>STEM Standards:</strong> NGSS MS-ETS1-2 (Evaluate Solutions) • ISTE 1.4d</p>
+        <details class="pacing-box">
+          <summary>View 40-Minute 5E STEM Pacing Guide</summary>
+          <table><thead><tr><th>Time</th><th>5E Phase</th><th>Activity</th></tr></thead><tbody><tr><td><strong>0:00 – 0:05 (5 min)</strong></td><td><strong>Engage</strong></td><td>View the Target Output: notice how the round arm peg hole sits dead-center inside the &#x27;O&#x27; of B M O!</td></tr><tr><td><strong>0:05 – 0:11 (6 min)</strong></td><td><strong>Explain</strong></td><td>Tool Spotlight: Sketching on Part Faces, Extrude ADD vs. REMOVE, and Sketch Text (A) for zero-support recessed pockets.</td></tr><tr><td><strong>0:11 – 0:34 (23 min)</strong></td><td><strong>Elaborate</strong></td><td>Add the 82x34 vertical SP100U cradle, 22x56 Pi port cutout, 1 mm recessed B M O pockets on both sides, and Ø 10.6 mm arm/leg sockets.</td></tr><tr><td><strong>0:34 – 0:40 (6 min)</strong></td><td><strong>Evaluate</strong></td><td>Inspect all 21 features for zero errors and verify peg socket clearances.</td></tr></tbody></table>
+        </details>
+      </section>
 
-      <article class="step-card" data-step="2">
-        <div class="step-header">
-          <h3 class="step-title">Step 2 — Set Workspace Units to Millimeter (mm)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Click the menu icon <strong>☰</strong> next to the Onshape logo and select <strong>Workspace units...</strong>.</li>
-          <li>Set <strong>Length default unit</strong> to <code class="param">Millimeter</code>.</li>
-          <li>Click the <strong>Green Checkmark ✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_02_workspace_units.png" alt="Step 2 Workspace units set to Millimeter" /></div>
-      </article>
-    </section>
+      <section class="card">
+        <h2><span class="phase-pill" style="background:#dbeafe;color:#1e3a8a;border-color:#93c5fd;">Tool Spotlight</span> Onshape Tools Taught in Lesson 3</h2>
+        <div class="tool-grid"><div class="tool-card">
+          <div class="tool-head"><strong>Extrude — ADD</strong><span class="shortcut">Shift + E -&gt; Add Tab</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Adds new 3D material and fuses it seamlessly into your existing part.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Builds the 14 mm tall vertical speakerphone slot cradle directly onto the inside floor.</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>Extrude — REMOVE</strong><span class="shortcut">Shift + E -&gt; Remove Tab</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Cuts material away from a solid—either all the way through or to a shallow depth.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Cuts the Pi USB/LAN window, 1 mm recessed B M O pockets, and Ø 10.6 mm peg sockets.</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>Sketch Text</strong><span class="shortcut">Toolbar &#x27;A&#x27; Icon</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Places customizable bold typography onto any flat sketch face.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Marks the exact B, M, O locations on both sides so flat black letters glue straight in!</p>
+        </div></div>
+      </section>
 
-    <!-- PART B -->
-    <section class="card" id="part-b">
-      <h2><span class="phase-pill">Elaborate • Part B</span> Build the Main BMO Body</h2>
+      <section class="card output-card">
+        <div class="output-tag">TARGET OUTPUT PREVIEW — Know What You Are Designing Before You Click!</div>
+        <div class="shot-wrap"><img src="images/l3_05_peg_sockets_output.png" alt="Lesson 3 Target Output" /></div>
+        <p class="output-cap">Lesson 3 Target Output — Complete Center Body with vertical SP100U cradle, right Pi USB/LAN window, 1 mm recessed B M O pockets, and Ø 10.6 mm arm &amp; leg peg sockets!</p>
+      </section>
 
-      <article class="step-card" data-step="3">
-        <div class="step-header">
-          <h3 class="step-title">Step 3 — Sketch the Base Rectangle (136 × 92 mm)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Click <strong>Sketch</strong>, click <strong>Top</strong> in the left Features list, and press <kbd>N</kbd> to view straight down.</li>
-          <li>Select <strong>Center point rectangle</strong> (<kbd>R</kbd>) and click the center <strong>Origin</strong> dot.</li>
-          <li>Drag out, click once, then immediately type <code class="param">136</code> + <kbd>Enter</kbd>, then <code class="param">92</code> + <kbd>Enter</kbd>.</li>
-          <li>Click the <strong>Green Checkmark ✓</strong> to finish Sketch 1.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_03_body_sketch.png" alt="Step 3 Sketch 136 x 92 mm base rectangle" /></div>
-      </article>
+      
+      
+        <section class="card">
+          <h2><span class="phase-pill gold">Group A — Vertical Kaysuda SP100U Bottom Slot Cradle</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 3.1 — Sketch the Vertical Speakerphone Slot on the Inside Floor</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l3_01_cradle_sketch.png" alt="Step 3.1" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Orbit to look down at the inside bottom floor of Part Studio 1. Click Sketch, click that flat inside floor, and press N then F.</li><li>Draw two centered rectangles (R) centered along the floor (25.5 mm from front/back): Inner 82 x 34 mm and Outer 88 x 40 mm.</li><li>Click Green Checkmark (✓) to finish Sketch 2.</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Inner Slot Size</strong></td><td><code class='param'>82.0 x 34.0 mm</code></td><td>Fits vertical Ø 80 x 32 mm SP100U with +2 mm clearance</td></tr><tr><td><strong>Outer Wall Size</strong></td><td><code class='param'>88.0 x 40.0 mm</code></td><td>Creates sturdy 3 mm cradle walls inside our 51 mm depth</td></tr><tr><td><strong>Speaker Direction</strong></td><td><code class='param'>Perforated face -&gt; BACK</code></td><td>Points sound directly out our Back Cover 3x3 speaker grille</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 3.2 — Extrude the Vertical Speakerphone Cradle (Add 14 mm)</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l3_02_cradle_extrude_14mm.png" alt="Step 3.2" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Orbit to an isometric angle looking inside the body. Click Extrude (Shift+E) and select the ADD tab.</li><li>Click ONLY the 3 mm rectangular ring strip between 82x34 and 88x40.</li><li>Set Depth = 14 mm pointing upward and click Green Checkmark (✓).</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Extrude Mode</strong></td><td><code class='param'>Add (Merge with Part 1)</code></td><td>Fuses cradle cleanly onto the floor</td></tr><tr><td><strong>Cradle Height</strong></td><td><code class='param'>14.0 mm</code></td><td>Holds the vertical speakerphone rock-solid upright</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
+        <section class="card">
+          <h2><span class="phase-pill gold">Group B — Right Pi Port Window, Recessed B M O Pockets &amp; Peg Sockets</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 3.3 — Cut the Right-Side Raspberry Pi USB &amp; Ethernet Window</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l3_03_right_pi_port.png" alt="Step 3.3" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Click Right on the View Cube, start Sketch 3 on the flat Right outer wall.</li><li>Centered horizontally in the upper section (Z = 108 to 164 mm from bottom), draw a 22 x 56 mm rectangle and close Sketch 3.</li><li>Click Extrude (Shift+E) -&gt; REMOVE -&gt; Depth = 10 mm -&gt; click Green Checkmark (✓).</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Port Window Size</strong></td><td><code class='param'>22.0 x 56.0 mm</code></td><td>Direct access to Pi 3&#x27;s 4x USB-A &amp; Ethernet ports</td></tr><tr><td><strong>Height Range</strong></td><td><code class='param'>108 to 164 mm from bottom</code></td><td>Aligned directly beside the inside screen/Pi holder</td></tr><tr><td><strong>Extrude Remove Depth</strong></td><td><code class='param'>10.0 mm</code></td><td>Cuts cleanly through the 3.5 mm wall</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 3.4 — Carve Shallow 1.0 mm B M O Glue Pockets &amp; Arm/Leg Peg Sockets</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l3_04_side_bmo_pockets.png" alt="Step 3.4" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Right Wall (Sketch 4): Use Text (A) to stack bold B, M, O (~18 mm tall) below the Pi port -&gt; Extrude REMOVE 1.0 mm.</li><li>Left Wall (Sketch 5): Use Text (A) to stack bold B, M, O (~22 mm tall) centered on the Left wall -&gt; Extrude REMOVE 1.0 mm.</li><li>Peg Sockets (Sketches 6–8): Cut one Ø 10.6 mm hole inside the center of &#x27;O&#x27; on BOTH sides (Remove 10 mm) for the arms, plus two Ø 10.6 mm holes on the bottom outer floor (±36 mm from center, 16 mm from front) for the sitting legs!</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>B M O Pocket Depth</strong></td><td><code class='param'>Remove 1.0 mm (Both Sides)</code></td><td>Zero overhangs! Shows exact spot to glue flat black letters</td></tr><tr><td><strong>Arm Peg Sockets (2x)</strong></td><td><code class='param'>Ø 10.6 mm (inside Left &amp; Right &#x27;O&#x27;)</code></td><td>Fits 10 mm shoulder pegs cleanly with +0.6 mm clearance</td></tr><tr><td><strong>Leg Peg Sockets (2x)</strong></td><td><code class='param'>Ø 10.6 mm (Bottom, ±36 mm, 16 mm front)</code></td><td>Fits 10 mm upward hip pegs cleanly under BMO</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
 
-      <article class="step-card" data-step="4">
-        <div class="step-header">
-          <h3 class="step-title">Step 4 — Extrude the Body Upward (172 mm)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Press <kbd>Shift</kbd>+<kbd>7</kbd> (Isometric view) and click <strong>Extrude</strong> (<kbd>Shift</kbd>+<kbd>E</kbd>).</li>
-          <li>Select <strong>Sketch 1</strong> in the Features list.</li>
-          <li>Type <strong>Depth</strong> = <code class="param">172 mm</code>, press <kbd>Enter</kbd>, and press <kbd>F</kbd> to zoom-fit.</li>
-          <li>Click the <strong>Green Checkmark ✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_04_body_extrude.png" alt="Step 4 Extrude body 172 mm" /></div>
-      </article>
+      <section class="card">
+        <h2><span class="phase-pill">Evaluate</span> Lesson 3 Exit Verification Checklist</h2>
+        <ul class="exit-list"><li>Vertical 82 x 34 x 14 mm SP100U slot sits cleanly on the inside bottom floor.</li><li>Right side has the 22 x 56 mm Pi port above the 1.0 mm recessed B M O pockets.</li><li>Both side &#x27;O&#x27; centers and both bottom leg spots have clean Ø 10.6 mm peg sockets.</li></ul>
+        <div class="cta-row"><button class="cta-btn" data-jump="lesson-4">Continue to Lesson 4 →</button></div>
+      </section>
+    </div>
+    <div id="lesson-4" class="lesson-pane">
+      <section class="card">
+        <h2><span class="phase-pill">Lesson 4 of 8 • 40 Minutes</span> Flat Front Plate — Outer Shape, M3 Clearance Holes &amp; Screen Cutout</h2>
+        <p>Create a brand-new Part Studio for BMO&#x27;s flat, bolt-on Front Plate—matching our Center Body&#x27;s 136 x 180 mm outline and 8.5 mm corner M3 holes, with crisp openings for the MPI3508 display and front floppy vent.</p>
+        <p class="std-line"><strong>Workspace:</strong> <code>Part Studio 2</code> &nbsp;|&nbsp; <strong>STEM Standards:</strong> NGSS MS-ETS1-1 (Fastener Fit) • ISTE 1.4a</p>
+        <details class="pacing-box">
+          <summary>View 40-Minute 5E STEM Pacing Guide</summary>
+          <table><thead><tr><th>Time</th><th>5E Phase</th><th>Activity</th></tr></thead><tbody><tr><td><strong>0:00 – 0:05 (5 min)</strong></td><td><strong>Engage</strong></td><td>View the Target Output: why does a separate flat Front Plate make mounting the screen and reprinting mistakes 10x easier?</td></tr><tr><td><strong>0:05 – 0:11 (6 min)</strong></td><td><strong>Explain</strong></td><td>Tool Spotlight: Creating a New Part Studio (+) and Clearance Holes (Ø 3.4 mm) vs. Pilot Holes (Ø 2.8 mm) for M3 screws.</td></tr><tr><td><strong>0:11 – 0:34 (23 min)</strong></td><td><strong>Elaborate</strong></td><td>Sketch the 136 x 180 mm Front Plate with 4 M3 holes, 75 x 50 mm screen window, and 46 x 5 mm floppy slot; Extrude 3.5 mm and Fillet 7 mm.</td></tr><tr><td><strong>0:34 – 0:40 (6 min)</strong></td><td><strong>Evaluate</strong></td><td>Double-check that all 4 M3 holes match the exact 8.5 mm corner inset of Part Studio 1.</td></tr></tbody></table>
+        </details>
+      </section>
 
-      <article class="step-card" data-step="5">
-        <div class="step-header">
-          <h3 class="step-title">Step 5 — Round the 4 Vertical Corners (Fillet 8 mm)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Click <strong>Fillet</strong> (<kbd>Shift</kbd>+<kbd>F</kbd>).</li>
-          <li>Click all <strong>4 vertical outer edges</strong> (use arrow keys to spin around and select the rear edges).</li>
-          <li>Type <strong>Radius</strong> = <code class="param">8 mm</code> and click the <strong>Green Checkmark ✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_05_body_fillet.png" alt="Step 5 Fillet 4 vertical edges 8 mm" /></div>
-      </article>
+      <section class="card">
+        <h2><span class="phase-pill" style="background:#dbeafe;color:#1e3a8a;border-color:#93c5fd;">Tool Spotlight</span> Onshape Tools Taught in Lesson 4</h2>
+        <div class="tool-grid"><div class="tool-card">
+          <div class="tool-head"><strong>Create Part Studio (+)</strong><span class="shortcut">Bottom-left &#x27;+&#x27; Tab Button</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Starts a clean independent modeling tab inside the same Onshape document.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Keeps the Front Plate completely separate from the Center Body for flat 3D printing.</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>Clearance Hole (Ø 3.4 mm)</strong><span class="shortcut">Circle Tool (C) + Dimension (D)</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> A hole slightly wider than an M3 screw (3.0 mm) so the screw slides smoothly through the cover.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Lets 4x M3 screws pass through the Front Plate and tighten securely into the Ø 2.8 mm Center Body corners.</p>
+        </div></div>
+      </section>
 
-      <article class="step-card" data-step="6">
-        <div class="step-header">
-          <h3 class="step-title">Step 6 — Hollow Out the Inside (Shell 3.5 mm)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Click <strong>Back</strong> on the View Cube (then tap arrow keys slightly so you can see the back face clearly).</li>
-          <li>Click <strong>Shell</strong> in the top toolbar and click the flat <strong>Back face</strong> to remove it.</li>
-          <li>Type <strong>Shell thickness</strong> = <code class="param">3.5 mm</code> and click the <strong>Green Checkmark ✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_06_body_shell.png" alt="Step 6 Shell 3.5 mm removing back face" /></div>
-      </article>
-    </section>
+      <section class="card output-card">
+        <div class="output-tag">TARGET OUTPUT PREVIEW — Know What You Are Designing Before You Click!</div>
+        <div class="shot-wrap"><img src="images/l4_03_front_cutouts_output.png" alt="Lesson 4 Target Output" /></div>
+        <p class="output-cap">Lesson 4 Target Output — Flat 136 x 180 x 3.5 mm Front Plate with 7 mm rounded corners, 4 matching Ø 3.4 mm M3 clearance holes, 75 x 50 mm screen window, and 46 x 5 mm floppy slot!</p>
+      </section>
 
-    <!-- PART C -->
-    <section class="card" id="part-c">
-      <h2><span class="phase-pill">Elaborate • Part C</span> Simple Screen Window, Speaker Ring &amp; Vents</h2>
-      <p>We keep the interior super clean and simple—just one front screen opening, one simple circular floor ring to hold the Ø 80 mm speakerphone, and open sound vents.</p>
+      
+      
+        <section class="card">
+          <h2><span class="phase-pill gold">Group A — Sketch the Flat Front Plate &amp; Openings</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 4.1 — Sketch Outer 136 x 180 Plate, 4 M3 Holes, Screen Window &amp; Floppy Slot</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l4_01_front_sketch_m3.png" alt="Step 4.1" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Click &#x27;+&#x27; (bottom-left) -&gt; Create Part Studio (Part Studio 2). Start Sketch 1 on the Top plane (N, F).</li><li>Draw an Origin-centered 136 x 180 mm rectangle and place 4x Ø 3.4 mm circles at 8.5 mm from every outer corner edge.</li><li>Draw the centered 75 x 50 mm screen window (bottom edge 112 mm from plate bottom) and 46 x 5 mm floppy slot (~14 mm below screen), then click ✓.</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Plate Outer Size</strong></td><td><code class='param'>136.0 x 180.0 mm</code></td><td>Matches Center Body outer outline identically</td></tr><tr><td><strong>4x M3 Clearance Holes</strong></td><td><code class='param'>Ø 3.4 mm (8.5 mm corner inset)</code></td><td>Lines up 100% with Center Body Ø 2.8 mm M3 posts</td></tr><tr><td><strong>Screen Cutout</strong></td><td><code class='param'>75.0 x 50.0 mm (112 mm up)</code></td><td>Frames MPI3508 active screen (73.44 x 48.96 mm) + clearance</td></tr><tr><td><strong>Floppy Vent Slot</strong></td><td><code class='param'>46.0 x 5.0 mm</code></td><td>Iconic BMO slot + front airflow vent</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 4.2 — Extrude Front Plate (3.5 mm) &amp; Fillet 4 Corners (7 mm)</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l4_02_front_extrude_3_5mm.png" alt="Step 4.2" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Press Shift+7, click Extrude (Shift+E), and select ONLY the flat plate face (leaving all 4 M3 holes, screen window, and floppy slot open!).</li><li>Set Depth = 3.5 mm and click Green Checkmark (✓). Press P to hide default planes.</li><li>Click Fillet (Shift+F), set Radius = 7 mm, select the 4 vertical corner edges of the plate, and click ✓!</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Front Plate Thickness</strong></td><td><code class='param'>3.5 mm</code></td><td>Sturdy flat front face; prints with zero supports</td></tr><tr><td><strong>Corner Fillet Radius</strong></td><td><code class='param'>7.0 mm</code></td><td>Matches Center Body corners seamlessly</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
 
-      <article class="step-card" data-step="7">
-        <div class="step-header">
-          <h3 class="step-title">Step 7 — Sketch Screen Window (75 × 50 mm) &amp; Floppy Vent (46 × 5 mm)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Click <strong>Front</strong> on the View Cube and press <kbd>F</kbd>. Start a new <strong>Sketch</strong> on the flat <strong>Front face</strong>.</li>
-          <li>Draw the screen rectangle (<kbd>R</kbd>): width <code class="param">75 mm</code> × height <code class="param">50 mm</code>, centered horizontally.</li>
-          <li>Use <strong>Dimension (<kbd>D</kbd>)</strong> to place the bottom edge of the screen <code class="param">101 mm</code> above the bottom edge of BMO.</li>
-          <li>Below the screen, draw the floppy vent slot: <code class="param">46 mm</code> × <code class="param">5 mm</code>, then click <strong>Green Checkmark ✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_07_front_cutout_sketch.png" alt="Step 7 Sketch screen window and floppy slot" /></div>
-      </article>
+      <section class="card">
+        <h2><span class="phase-pill">Evaluate</span> Lesson 4 Exit Verification Checklist</h2>
+        <ul class="exit-list"><li>Part Studio 2 contains a flat 136 x 180 x 3.5 mm plate with 7 mm rounded corners.</li><li>All 4 M3 clearance holes are Ø 3.4 mm centered 8.5 mm from outer edges.</li><li>The 75 x 50 mm screen window sits 112 mm above the bottom edge.</li></ul>
+        <div class="cta-row"><button class="cta-btn" data-jump="lesson-5">Continue to Lesson 5 →</button></div>
+      </section>
+    </div>
+    <div id="lesson-5" class="lesson-pane">
+      <section class="card">
+        <h2><span class="phase-pill">Lesson 5 of 8 • 40 Minutes</span> Front Key Glue Pockets &amp; Back-Side Screen/Pi Holder Frame</h2>
+        <p>Upgrade both sides of the flat Front Plate: carve shallow 1.2 mm recessed glue pockets on the front for all 7 decorative keys, then flip to the back side to add the 86.5 x 61.5 x 5 mm MPI3508/Pi holder frame with a 26 mm HDMI bridge gap!</p>
+        <p class="std-line"><strong>Workspace:</strong> <code>Part Studio 2</code> &nbsp;|&nbsp; <strong>STEM Standards:</strong> NGSS MS-ETS1-4 (Functional Prototyping) • ISTE 1.4d</p>
+        <details class="pacing-box">
+          <summary>View 40-Minute 5E STEM Pacing Guide</summary>
+          <table><thead><tr><th>Time</th><th>5E Phase</th><th>Activity</th></tr></thead><tbody><tr><td><strong>0:00 – 0:05 (5 min)</strong></td><td><strong>Engage</strong></td><td>View the Target Output (back side of Front Plate): see how working on a flat plate makes adding the screen frame super easy!</td></tr><tr><td><strong>0:05 – 0:11 (6 min)</strong></td><td><strong>Explain</strong></td><td>Tool Spotlight: Inscribed Polygon (triangle), Shallow Pocket Remove (1.2 mm), and Back-Face Flip Modeling.</td></tr><tr><td><strong>0:11 – 0:34 (23 min)</strong></td><td><strong>Elaborate</strong></td><td>Sketch &amp; cut 7 front key pockets (1.2 mm), flip plate to Bottom view, sketch &amp; add the 86.5x61.5x5 mm screen frame with 26 mm HDMI gap.</td></tr><tr><td><strong>0:34 – 0:40 (6 min)</strong></td><td><strong>Evaluate</strong></td><td>Verify key pockets do not pierce through the 3.5 mm plate and confirm the 26 mm bottom HDMI gap is open.</td></tr></tbody></table>
+        </details>
+      </section>
 
-      <article class="step-card" data-step="8">
-        <div class="step-header">
-          <h3 class="step-title">Step 8 — Cut Both Front Openings (Extrude → Remove 10 mm)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Click <strong>Extrude</strong> (<kbd>Shift</kbd>+<kbd>E</kbd>) and switch the top tab to <strong>Remove</strong>.</li>
-          <li>Select <strong>Sketch 2</strong> in the left Features list.</li>
-          <li>Type <strong>Depth</strong> = <code class="param">10 mm</code> and click the <strong>Green Checkmark ✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_08_front_cutout_extrude.png" alt="Step 8 Extrude Remove 10 mm front cutouts" /></div>
-      </article>
+      <section class="card">
+        <h2><span class="phase-pill" style="background:#dbeafe;color:#1e3a8a;border-color:#93c5fd;">Tool Spotlight</span> Onshape Tools Taught in Lesson 5</h2>
+        <div class="tool-grid"><div class="tool-card">
+          <div class="tool-head"><strong>Inscribed Polygon</strong><span class="shortcut">Sketch Toolbar Polygon</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Draws regular triangles, pentagons, or hexagons from a single center point and circle diameter.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Draws BMO&#x27;s iconic 3-sided cyan triangle button pocket cleanly in two clicks.</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>Shallow Pocket Cut</strong><span class="shortcut">Extrude -&gt; Remove (1.2 mm)</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Carves a shallow recess into a face without cutting all the way through the wall.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Creates exact glue alignment pockets for all 7 decorative buttons while leaving 2.3 mm solid backing.</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>Flip-Side Modeling</strong><span class="shortcut">View Cube &#x27;Bottom&#x27;</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Turns a flat part over so you can sketch and add features directly onto its rear face.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Lets the 5 mm tall screen/Pi holder frame grow straight up off the flat Front Plate with zero supports!</p>
+        </div></div>
+      </section>
 
-      <article class="step-card" data-step="9">
-        <div class="step-header">
-          <h3 class="step-title">Step 9 — Sketch the Bottom Speakerphone Holder Ring (Ø 82 &amp; Ø 88 mm)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Press <kbd>P</kbd> to hide the planes. Orbit to look inside the open back at the flat <strong>inside bottom floor</strong>.</li>
-          <li>Start a <strong>Sketch</strong> on the inside bottom floor and press <kbd>N</kbd>.</li>
-          <li>Use <strong>Center point circle (<kbd>C</kbd>)</strong> at the Origin to draw two concentric circles: inner <code class="param">82 mm</code> (fits Ø 80 mm SP100U + 2 mm clearance!) and outer <code class="param">88 mm</code>. Click <strong>✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_09_speaker_ring_sketch.png" alt="Step 9 Concentric 82 mm and 88 mm circles on inside floor" /></div>
-      </article>
+      <section class="card output-card">
+        <div class="output-tag">TARGET OUTPUT PREVIEW — Know What You Are Designing Before You Click!</div>
+        <div class="shot-wrap"><img src="images/l5_04_back_screen_frame_output.png" alt="Lesson 5 Target Output" /></div>
+        <p class="output-cap">Lesson 5 Target Output — Back side of the Front Plate featuring the 86.5 x 61.5 x 5 mm screen/Pi holder frame with a 26 mm bottom HDMI U-connector gap!</p>
+      </section>
 
-      <article class="step-card" data-step="10">
-        <div class="step-header">
-          <h3 class="step-title">Step 10 — Extrude the Speakerphone Ring Upward (Add 10 mm)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Orbit to view the inside floor from the open back.</li>
-          <li>Click <strong>Extrude</strong> (<kbd>Shift</kbd>+<kbd>E</kbd>), select the <strong>Add</strong> tab, and click <strong>only the thin ring strip</strong> between the two circles.</li>
-          <li>Type <strong>Depth</strong> = <code class="param">10 mm</code> and click the <strong>Green Checkmark ✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_10_speaker_ring_extrude.png" alt="Step 10 Extrude Add 10 mm speakerphone holder ring" /></div>
-      </article>
+      
+      
+        <section class="card">
+          <h2><span class="phase-pill gold">Group A — Front Recessed Key Glue Pockets (1.2 mm Deep)</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 5.1 — Sketch All 7 Key Alignment Outlines (+1 mm Clearance)</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l5_01_front_key_pockets_sketch.png" alt="Step 5.1" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Click Top on the View Cube (F). Start Sketch 2 on the flat front face of the Front Plate.</li><li>Draw all 7 button pocket outlines sized +1 mm larger than the printed buttons: Top dot (Ø 9.5), D-Pad (27x9 &amp; 9x27), 2x Pills (16x6), 3-sided Triangle (Ø 9), Green circle (Ø 12.5), and Red circle (Ø 20).</li><li>Click Green Checkmark (✓).</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>D-Pad Pocket (+)</strong></td><td><code class='param'>27 x 9 mm &amp; 9 x 27 mm</code></td><td>Fits 26 x 8 mm Yellow D-Pad (+1 mm slip fit)</td></tr><tr><td><strong>2x Pill Pockets / Top Dot</strong></td><td><code class='param'>16 x 6 mm / Ø 9.5 mm</code></td><td>Fits 15 x 5 mm pills &amp; Ø 8.5 mm blue top dot</td></tr><tr><td><strong>Triangle / Green / Red</strong></td><td><code class='param'>3x Ø 9 / Ø 12.5 / Ø 20 mm</code></td><td>Fits cyan triangle, green Ø 11.5, and red Ø 19 buttons</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 5.2 — Carve Shallow 1.2 mm Glue Pockets (Extrude -&gt; Remove)</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l5_02_front_key_pockets_extrude.png" alt="Step 5.2" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Click Extrude (Shift+E), switch to the REMOVE tab, and select Sketch 2.</li><li>Set Depth = 1.2 mm (leaves 2.3 mm solid plastic behind every pocket!) and click ✓.</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Extrude Mode</strong></td><td><code class='param'>Remove (Blind)</code></td><td>Shallow glue guides—does NOT punch through front wall</td></tr><tr><td><strong>Pocket Depth</strong></td><td><code class='param'>1.2 mm</code></td><td>Deep enough to lock buttons straight during gluing</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
+        <section class="card">
+          <h2><span class="phase-pill gold">Group B — Flip Plate &amp; Add Inside Screen/Pi Holder Frame (5 mm)</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 5.3 — Sketch 86.5 x 61.5 mm Screen Frame + 26 mm HDMI Gap &amp; Extrude Add 5 mm</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l5_03_back_screen_frame_sketch.png" alt="Step 5.3" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Click Bottom on the View Cube (F) to view the flat back face of the Front Plate. Start Sketch 3 on that back face.</li><li>Centered around the 75 x 50 mm screen window, draw Inner 86.5 x 61.5 mm and Outer 94.5 x 69.5 mm rectangles, plus a 26 x 8 mm bottom-center rectangle for the HDMI U-connector gap. Click ✓.</li><li>Click Extrude (Shift+E) -&gt; ADD -&gt; select the U-shaped frame border (leaving center &amp; 26 mm bottom gap open!) -&gt; Depth = 5.0 mm -&gt; click ✓!</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Inner Frame Pocket</strong></td><td><code class='param'>86.5 x 61.5 mm</code></td><td>Clears MPI3508 PCB (85.51 x 56.0 mm) + all 4 blue tabs (60.60 mm)!</td></tr><tr><td><strong>Outer Frame Size</strong></td><td><code class='param'>94.5 x 69.5 mm</code></td><td>Strong 4.0 mm retaining wall all around display</td></tr><tr><td><strong>Bottom HDMI Gap</strong></td><td><code class='param'>26.0 mm wide open notch</code></td><td>Lets the rigid HDMI U-connector pass straight through</td></tr><tr><td><strong>Frame Height</strong></td><td><code class='param'>Add 5.0 mm</code></td><td>Prints straight UP off flat Front Plate with zero supports!</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
 
-      <article class="step-card" data-step="11">
-        <div class="step-header">
-          <h3 class="step-title">Step 11 — Cut 3 Simple Side Speaker Vents (Ø 8 mm)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Click <strong>Right</strong> on the View Cube, start a <strong>Sketch</strong> on the Right wall, draw <strong>3 circles</strong> (<code class="param">Ø 8 mm</code> each) in a neat row near the lower third, and finish the sketch.</li>
-          <li>Click <strong>Extrude</strong> (<kbd>Shift</kbd>+<kbd>E</kbd>) → <strong>Remove</strong> → select Sketch 4 → <strong>Depth</strong> = <code class="param">10 mm</code> → click <strong>✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_11_side_vents_extrude.png" alt="Step 11 Cut 3 side speaker vent holes" /></div>
-      </article>
-    </section>
+      <section class="card">
+        <h2><span class="phase-pill">Evaluate</span> Lesson 5 Exit Verification Checklist</h2>
+        <ul class="exit-list"><li>All 7 front key pockets are recessed 1.2 mm cleanly on the outer front face.</li><li>The back-side screen holder frame measures 86.5 x 61.5 mm inner and 5.0 mm tall.</li><li>The 26 mm bottom HDMI U-connector gap is completely open.</li></ul>
+        <div class="cta-row"><button class="cta-btn" data-jump="lesson-6">Continue to Lesson 6 →</button></div>
+      </section>
+    </div>
+    <div id="lesson-6" class="lesson-pane">
+      <section class="card">
+        <h2><span class="phase-pill">Lesson 6 of 8 • 40 Minutes</span> Classic Flat Back Cover (Rear-Facing Speaker Vents &amp; M3 Mount)</h2>
+        <p>Design BMO&#x27;s iconic flat Back Cover with 4 matching M3 clearance holes, 5 top cooling slots for the Raspberry Pi 3, a 3x3 grid of speaker/mic sound holes directly behind our rear-facing vertical SP100U, recessed battery-door styling, and a bottom power slot!</p>
+        <p class="std-line"><strong>Workspace:</strong> <code>Part Studio 3</code> &nbsp;|&nbsp; <strong>STEM Standards:</strong> NGSS MS-ETS1-2 (Acoustic &amp; Thermal Design) • ISTE 1.4a</p>
+        <details class="pacing-box">
+          <summary>View 40-Minute 5E STEM Pacing Guide</summary>
+          <table><thead><tr><th>Time</th><th>5E Phase</th><th>Activity</th></tr></thead><tbody><tr><td><strong>0:00 – 0:05 (5 min)</strong></td><td><strong>Engage</strong></td><td>Inspect the Target Output: notice how the classic battery-door rectangle neatly frames the 3x3 speaker grille directly behind the backward-facing Kaysuda SP100U!</td></tr><tr><td><strong>0:05 – 0:11 (6 min)</strong></td><td><strong>Explain</strong></td><td>Tool Spotlight: Acoustic &amp; Thermal Vent Placement, Grid Spacing, and Decorative Surface Detailing (1 mm Remove).</td></tr><tr><td><strong>0:11 – 0:34 (23 min)</strong></td><td><strong>Elaborate</strong></td><td>Sketch the 136 x 180 mm cover with M3 holes, 5 top slots, 3x3 speaker holes &amp; bottom power slot; Extrude 3.5 mm, Fillet 7 mm, and carve the 1 mm battery-door groove.</td></tr><tr><td><strong>0:34 – 0:40 (6 min)</strong></td><td><strong>Evaluate</strong></td><td>Verify M3 hole alignment and confirm 100% flat zero-support printability.</td></tr></tbody></table>
+        </details>
+      </section>
 
-    <!-- PART D -->
-    <section class="card" id="part-d">
-      <h2><span class="phase-pill">Elaborate • Part D</span> Simple Back Cover</h2>
+      <section class="card">
+        <h2><span class="phase-pill" style="background:#dbeafe;color:#1e3a8a;border-color:#93c5fd;">Tool Spotlight</span> Onshape Tools Taught in Lesson 6</h2>
+        <div class="tool-grid"><div class="tool-card">
+          <div class="tool-head"><strong>Vent &amp; Grille Layout</strong><span class="shortcut">Rectangles &amp; Circles with Spacing</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Arranges evenly spaced cooling slots and circular acoustic holes using Dimension (D).</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Keeps the Raspberry Pi 3 cool (5 top slots) and projects clear voice audio from the rear-facing SP100U (3x3 holes).</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>Surface Detail Groove</strong><span class="shortcut">Sketch 2 -&gt; Extrude Remove 1.0 mm</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Engraves crisp architectural panel lines onto a flat 3D-printed surface.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Adds BMO&#x27;s classic back battery-door frame and 4 corner dots without any extra parts!</p>
+        </div></div>
+      </section>
 
-      <article class="step-card" data-step="12">
-        <div class="step-header">
-          <h3 class="step-title">Step 12 — Design a Simple Back Cover with Power Notch (Part Studio 2)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Click <strong>+</strong> (bottom-left tab bar) → <strong>Create Part Studio</strong> (<code>Part Studio 2</code>).</li>
-          <li>Sketch on the <strong>Top</strong> plane: draw a <code class="param">128 × 164 mm</code> rectangle, plus a small <code class="param">14 × 12 mm</code> rectangle on the bottom-center edge for the power cable notch. Close the sketch.</li>
-          <li>Click <strong>Extrude</strong> (<kbd>Shift</kbd>+<kbd>E</kbd>), select <strong>only the main cover face</strong> (skip the small notch so it stays open!), type <strong>Depth</strong> = <code class="param">3.5 mm</code>, and click <strong>✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_12_back_cover_extrude.png" alt="Step 12 Simple back cover with bottom power notch" /></div>
-      </article>
-    </section>
+      <section class="card output-card">
+        <div class="output-tag">TARGET OUTPUT PREVIEW — Know What You Are Designing Before You Click!</div>
+        <div class="shot-wrap"><img src="images/l6_03_back_cover_detail_output.png" alt="Lesson 6 Target Output" /></div>
+        <p class="output-cap">Lesson 6 Target Output — Classic Flat 136 x 180 x 3.5 mm Back Cover with 4 M3 holes, 5 cooling vents, recessed battery-door frame around 3x3 speaker holes, and bottom power slot!</p>
+      </section>
 
-    <!-- PART E -->
-    <section class="card" id="part-e">
-      <h2><span class="phase-pill">Elaborate • Part E</span> Separate Decorative Buttons (Glue On After Printing!)</h2>
-      <div class="tip-box">
-        <strong>Why separate?</strong> Designing BMO's buttons in their own Part Studio lets you 3D-print them in bright colors (yellow, red, green, cyan, dark blue) and <strong>glue them onto BMO's front face</strong> after printing—super easy and super clean!
-      </div>
+      
+      
+        <section class="card">
+          <h2><span class="phase-pill gold">Group A — Sketch Back Cover, Vents &amp; Rear-Facing Speaker Grille</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 6.1 — Sketch Outer Plate, 4 M3 Holes, 5 Top Vents, 3x3 Speaker Holes &amp; Power Slot</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l6_01_back_cover_sketch.png" alt="Step 6.1" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Click &#x27;+&#x27; -&gt; Create Part Studio (Part Studio 3). Start Sketch 1 on Top plane (N, F).</li><li>Draw an Origin-centered 136 x 180 mm rectangle + 4x Ø 3.4 mm M3 clearance holes at 8.5 mm corner inset.</li><li>Add 5 top vertical slots (6 x 44 mm, 18 mm spacing), a 3x3 grid of Ø 8 mm speaker/mic holes (15 mm spacing) in the middle-lower zone, and a 58 x 12 mm bottom power slot (14 mm from bottom). Click ✓.</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Cover Size / M3 Holes</strong></td><td><code class='param'>136 x 180 mm / 4x Ø 3.4 mm (8.5 mm inset)</code></td><td>Bolts straight onto Center Body&#x27;s rear M3 posts</td></tr><tr><td><strong>5 Top Cooling Slots</strong></td><td><code class='param'>6.0 x 44.0 mm (18 mm apart)</code></td><td>Ventilates Raspberry Pi 3 CPU heat</td></tr><tr><td><strong>3x3 Speaker/Mic Grille</strong></td><td><code class='param'>9x Ø 8.0 mm circles (15 mm grid)</code></td><td>Aligned directly behind rear-facing vertical SP100U!</td></tr><tr><td><strong>Bottom Power Slot</strong></td><td><code class='param'>58.0 x 12.0 mm (14 mm up)</code></td><td>Classic bottom vent + Pi micro-USB power exit</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 6.2 — Extrude Back Cover (3.5 mm), Fillet 7 mm &amp; Carve 1 mm Battery-Door Groove</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l6_02_back_cover_extrude.png" alt="Step 6.2" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Click Extrude (Shift+E), select ONLY the flat outer cover face (leaving M3 holes, 5 vents, 9 speaker holes, and power slot open!), Depth = 3.5 mm -&gt; click ✓. Press P to hide planes, then Fillet the 4 outer corners to 7 mm.</li><li>Start Sketch 2 on the outer face: draw a 78 x 54 mm outer / 74 x 50 mm inner rectangle framing the 3x3 speaker grille + 4 corner Ø 4 mm dots. Click ✓.</li><li>Click Extrude (Shift+E) -&gt; REMOVE -&gt; select the 2 mm border strip + 4 corner dots -&gt; Depth = 1.0 mm -&gt; click ✓!</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Cover Thickness / Fillet</strong></td><td><code class='param'>3.5 mm / 7.0 mm corners</code></td><td>Matches Front Plate &amp; Center Body identically</td></tr><tr><td><strong>Battery-Door Groove</strong></td><td><code class='param'>78 x 54 / 74 x 50 mm (Remove 1.0 mm)</code></td><td>Crisp classic BMO detail + 4x Ø 4 mm corner dots</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
 
-      <article class="step-card" data-step="13">
-        <div class="step-header">
-          <h3 class="step-title">Step 13 — Sketch All 6 Decorative Buttons Flat (Part Studio 3)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Click <strong>+</strong> (bottom-left) → <strong>Create Part Studio</strong> (<code>Part Studio 3</code>), and start a <strong>Sketch</strong> on the <strong>Top</strong> plane.</li>
-          <li>Draw these 6 simple shapes spaced slightly apart:
-            <ul>
-              <li><strong>Yellow D-Pad (+):</strong> Two overlapping rectangles <code class="param">26 × 8 mm</code> and <code class="param">8 × 26 mm</code></li>
-              <li><strong>Cyan Triangle:</strong> 3-sided Inscribed Polygon (<code class="param">Ø 8 mm</code>)</li>
-              <li><strong>Red Big Button:</strong> Circle <code class="param">Ø 19 mm</code></li>
-              <li><strong>Green Small Button:</strong> Circle <code class="param">Ø 11.5 mm</code></li>
-              <li><strong>2× Dark-Blue Pill Buttons:</strong> Two rectangles <code class="param">15 × 5 mm</code></li>
-            </ul>
-          </li>
-          <li>Click the <strong>Green Checkmark ✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_13_buttons_sketch.png" alt="Step 13 Sketch all 6 decorative buttons in Part Studio 3" /></div>
-      </article>
+      <section class="card">
+        <h2><span class="phase-pill">Evaluate</span> Lesson 6 Exit Verification Checklist</h2>
+        <ul class="exit-list"><li>Back Cover has 4 matching Ø 3.4 mm M3 clearance holes at 8.5 mm corner inset.</li><li>All 5 top cooling vents, 9 rear speaker holes, and the 58 x 12 mm bottom slot cut cleanly through.</li><li>The 1.0 mm battery-door groove neatly frames the 3x3 speaker grille.</li></ul>
+        <div class="cta-row"><button class="cta-btn" data-jump="lesson-7">Continue to Lesson 7 →</button></div>
+      </section>
+    </div>
+    <div id="lesson-7" class="lesson-pane">
+      <section class="card">
+        <h2><span class="phase-pill">Lesson 7 of 8 • 40 Minutes</span> Separate Glue-On Keys, Black B M O Letters &amp; Peg-Mounted Limbs</h2>
+        <p>Build all remaining modular parts in two dedicated Part Studios so every piece prints flat with ZERO supports: 7 colored front keys + flat black B M O letters (Part Studio 4), and peg-mounted sitting legs &amp; angled side arms (Part Studio 5)!</p>
+        <p class="std-line"><strong>Workspace:</strong> <code>Part Studios 4 &amp; 5</code> &nbsp;|&nbsp; <strong>STEM Standards:</strong> NGSS MS-ETS1-4 (Modular Design for 3D Printing) • ISTE 1.4a &amp; 1.4d</p>
+        <details class="pacing-box">
+          <summary>View 40-Minute 5E STEM Pacing Guide</summary>
+          <table><thead><tr><th>Time</th><th>5E Phase</th><th>Activity</th></tr></thead><tbody><tr><td><strong>0:00 – 0:05 (5 min)</strong></td><td><strong>Engage</strong></td><td>View both Target Outputs: see how separate Part Studios let us print colored keys, black B M O letters, and strong peg-mounted limbs without supports!</td></tr><tr><td><strong>0:05 – 0:10 (5 min)</strong></td><td><strong>Explain</strong></td><td>Tool Spotlight: Multi-Part Modeling in a Part Studio (Extrude -&gt; New creating Parts 1..10) and Peg-and-Socket Joints.</td></tr><tr><td><strong>0:10 – 0:34 (24 min)</strong></td><td><strong>Elaborate</strong></td><td>Model all 10 glue-on pieces in Part Studio 4, then build 2 sitting legs (with upward hip pegs) and 2 side arms (with shoulder pegs) + 2.5 mm fillets in Part Studio 5.</td></tr><tr><td><strong>0:34 – 0:40 (6 min)</strong></td><td><strong>Evaluate</strong></td><td>Verify Part Studio 4 has Parts (10) and Part Studio 5 has Parts (4) with clean rounded edges.</td></tr></tbody></table>
+        </details>
+      </section>
 
-      <article class="step-card" data-step="14">
-        <div class="step-header">
-          <h3 class="step-title">Step 14 — Extrude All 6 Buttons (4 mm Thick)</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Press <kbd>Shift</kbd>+<kbd>7</kbd> and click <strong>Extrude</strong> (<kbd>Shift</kbd>+<kbd>E</kbd>) on the <strong>New</strong> tab.</li>
-          <li>Select <strong>Sketch 1</strong> in the Features list (selects all shapes at once!).</li>
-          <li>Type <strong>Depth</strong> = <code class="param">4 mm</code>. Check the bottom-left list: you now have <strong>Parts (6)</strong>—6 separate pieces! Click <strong>✓</strong>.</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_14_buttons_extrude.png" alt="Step 14 Extrude 4 mm to create 6 separate buttons" /></div>
-      </article>
-    </section>
+      <section class="card">
+        <h2><span class="phase-pill" style="background:#dbeafe;color:#1e3a8a;border-color:#93c5fd;">Tool Spotlight</span> Onshape Tools Taught in Lesson 7</h2>
+        <div class="tool-grid"><div class="tool-card">
+          <div class="tool-head"><strong>Multi-Part Extrude (New)</strong><span class="shortcut">Shift + E -&gt; New Tab</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Extrudes multiple disconnected sketch shapes into separate independent 3D parts at once.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Creates 10 separate glue-on pieces in Part Studio 4 and 4 separate limbs in Part Studio 5 in one click!</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>Peg-and-Socket Joint</strong><span class="shortcut">10 mm Peg -&gt; Ø 10.6 mm Socket</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> A mechanical tab that plugs inside a matching hole for strong alignment before gluing.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Locks sitting legs into BMO&#x27;s bottom floor and side arms directly inside the &#x27;O&#x27; on each side!</p>
+        </div></div>
+      </section>
 
-    <!-- PART F -->
-    <section class="card" id="part-f">
-      <h2><span class="phase-pill">Elaborate • Part F</span> Export STL &amp; Glue-On Assembly</h2>
+      <section class="card output-card">
+        <div class="output-tag">TARGET OUTPUT PREVIEW — Know What You Are Designing Before You Click!</div>
+        <div class="shot-wrap"><img src="images/l7_02_keys_bmo_output.png" alt="Lesson 7 Target Output" /></div>
+        <p class="output-cap">Lesson 7A Target Output — Part Studio 4: 10 separate flat glue-on pieces (7 colored front keys + bold B, M, O letters) ready for zero-support multi-color printing!</p>
+      </section>
 
-      <article class="step-card" data-step="15">
-        <div class="step-header">
-          <h3 class="step-title">Step 15 — Export STL Files in Millimeters</h3>
-          <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
-        </div>
-        <ol>
-          <li>Switch back to <strong>Part Studio 1</strong>, right-click <strong>Part 1</strong> in the bottom-left Parts list, and choose <strong>Export...</strong>.</li>
-          <li>Set <strong>Format</strong> = <code class="param">STL</code>, <strong>STL Format</strong> = <code class="param">Binary</code>, and <strong>Units</strong> = <code class="param">Millimeter</code>.</li>
-          <li>Click <strong>Export</strong>! Repeat for <strong>Part Studio 2</strong> (Back Cover) and <strong>Part Studio 3</strong> (Decorative Buttons).</li>
-        </ol>
-        <div class="shot-wrap"><img src="images/step_15_export_stl.png" alt="Step 15 Export STL in Millimeters" /></div>
-      </article>
+      
+      
+        <section class="card">
+          <h2><span class="phase-pill gold">Group A — Part Studio 4: 7 Colored Front Keys &amp; Flat Black B M O Letters</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 7.1 — Sketch &amp; Extrude All 10 Glue-On Pieces (3.5 mm Thick)</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l7_01_keys_bmo_sketch.png" alt="Step 7.1" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Click &#x27;+&#x27; -&gt; Create Part Studio (Part Studio 4). Start Sketch 1 on Top plane (N, F).</li><li>Draw all 7 decorative front keys (1 mm smaller than Lesson 5&#x27;s pockets!): D-Pad (26x8 &amp; 8x26), 2x Pills (15x5), Triangle (3x Ø 8), Blue Dot (Ø 8.5), Green (Ø 11.5), and Red (Ø 19).</li><li>Below them, use Text (A) to place bold B, M, O (~18–20 mm tall). Close Sketch 1 -&gt; Extrude NEW 3.5 mm -&gt; verify Parts (10)!</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Yellow D-Pad / Pills</strong></td><td><code class='param'>26x8 &amp; 8x26 mm / 2x 15x5 mm</code></td><td>Drops cleanly into 27x9 &amp; 16x6 mm front pockets</td></tr><tr><td><strong>Tri / Dot / Green / Red</strong></td><td><code class='param'>3x Ø 8 / Ø 8.5 / Ø 11.5 / Ø 19 mm</code></td><td>Print in cyan, dark blue, green, and red filament</td></tr><tr><td><strong>Flat Black B, M, O</strong></td><td><code class='param'>Bold Text ~18–20 mm tall</code></td><td>Print 2 sets in black filament -&gt; glue into 1 mm side pockets!</td></tr><tr><td><strong>Extrude Depth</strong></td><td><code class='param'>New / 3.5 mm</code></td><td>Stands ~2.3 mm proud of pockets for crisp tactile look</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
+        <section class="card">
+          <h2><span class="phase-pill gold">Group B — Part Studio 5: Peg-Mounted Sitting Legs &amp; Angled Side Arms</span></h2>
+          
+            <div class="output-banner">
+              <div class="output-tag">TARGET OUTPUT PREVIEW — See What You Will Build First!</div>
+              <img src="images/l7_05_peg_limbs_fillet_output.png" alt="Target Output" />
+              <p>Lesson 7B Target Output — Part Studio 5: 2 Sitting Legs (with upward hip pegs) + 2 Angled Side Arms (with shoulder pegs), smooth 2.5 mm fillets, 100% flat zero-support print!</p>
+            </div>
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 7.2 — Sketch 2 Sitting Legs (with Hip Pegs) &amp; 2 Side Arms (with Shoulder Pegs)</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l7_03_peg_limbs_sketch.png" alt="Step 7.2" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Click &#x27;+&#x27; -&gt; Create Part Studio (Part Studio 5). Start Sketch 1 on Top plane (N, F).</li><li>Top Row (2x Sitting Legs): Draw a flat-bottom 65 x 14 mm horizontal leg bar + 14 x 28 mm upturned front foot + 10 x 8 mm upward hip peg at the back end (mirror for the second leg).</li><li>Bottom Row (2x Side Arms): Draw an 8 x 10 mm horizontal shoulder peg + 42 x 12 mm angled arm sloping down ~45° + 18 x 8 mm flat resting hand (mirror for the second arm). Click ✓.</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Sitting Leg Profile</strong></td><td><code class='param'>65 x 14 bar + 14 x 28 foot</code></td><td>Sits flat on desk; prints flat on its side with zero supports</td></tr><tr><td><strong>Upward Hip Peg</strong></td><td><code class='param'>10.0 x 8.0 mm</code></td><td>Plugs straight UP into Center Body&#x27;s bottom Ø 10.6 mm sockets</td></tr><tr><td><strong>Side Arm Profile</strong></td><td><code class='param'>42 x 12 angled + 18 x 8 hand</code></td><td>Rests cheerfully beside sitting BMO</td></tr><tr><td><strong>Horizontal Shoulder Peg</strong></td><td><code class='param'>8.0 x 10.0 mm</code></td><td>Plugs straight into the Ø 10.6 mm hole inside Left &amp; Right &#x27;O&#x27;</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 7.3 — Extrude All 4 Limbs (10 mm) &amp; Polish with 2.5 mm Fillets</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l7_04_peg_limbs_extrude.png" alt="Step 7.3" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Press Shift+7, click Extrude (Shift+E) -&gt; NEW -&gt; select Sketch 1 -&gt; Depth = 10 mm -&gt; click ✓ (verify Parts (4)!).</li><li>Click Fillet (Shift+F), set Radius = 2.5 mm, select the top faces of all 4 limbs to round the feet, arms, hands, and pegs cleanly, and click ✓!</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Extrude Thickness</strong></td><td><code class='param'>New / 10.0 mm</code></td><td>Makes pegs 10 x 10 mm -&gt; rounded corners fit Ø 10.6 mm sockets!</td></tr><tr><td><strong>Polish Fillet</strong></td><td><code class='param'>2.5 mm (Top faces)</code></td><td>Smooth rounded cartoon finish while keeping bottom flat for bed adhesion</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
 
-      <figure style="margin-top:18px;">
-        <img src="images/16_glue_and_assemble_guide.png" alt="Post-print button gluing and interior hardware placement guide" />
-        <figcaption><strong>Post-Print Assembly Guide:</strong> Print the main body front-face-down (zero supports!), glue the 6 colored decorative buttons on front, align your Pi 3 + MPI3508 behind the screen window, drop the Kaysuda SP100U into the Ø 82 mm bottom ring, and close the back cover.</figcaption>
-      </figure>
-    </section>
+      <section class="card">
+        <h2><span class="phase-pill">Evaluate</span> Lesson 7 Exit Verification Checklist</h2>
+        <ul class="exit-list"><li>Part Studio 4 contains Parts (10): all 7 front keys + B, M, O letters laid flat.</li><li>Part Studio 5 contains Parts (4): 2 sitting legs with hip pegs + 2 side arms with shoulder pegs.</li><li>All 4 limbs have clean 2.5 mm fillets and a flat bottom face for zero-support printing.</li></ul>
+        <div class="cta-row"><button class="cta-btn" data-jump="lesson-8">Continue to Lesson 8 →</button></div>
+      </section>
+    </div>
+    <div id="lesson-8" class="lesson-pane">
+      <section class="card">
+        <h2><span class="phase-pill">Lesson 8 of 8 • 40 Minutes</span> Final Design Review, Binary STL Export &amp; M3 Screw + Glue Assembly</h2>
+        <p>Perform a final engineering quality check across all 5 Part Studios, export watertight Binary STL files in millimeters, verify zero-support slicer orientations, and assemble your slim 3-part BMO robot with 8x M3 screws and glue!</p>
+        <p class="std-line"><strong>Workspace:</strong> <code>All 5 Part Studios</code> &nbsp;|&nbsp; <strong>STEM Standards:</strong> NGSS MS-ETS1-2 &amp; MS-ETS1-4 (Verification &amp; Manufacturing) • ISTE 1.4d</p>
+        <details class="pacing-box">
+          <summary>View 40-Minute 5E STEM Pacing Guide</summary>
+          <table><thead><tr><th>Time</th><th>5E Phase</th><th>Activity</th></tr></thead><tbody><tr><td><strong>0:00 – 0:06 (6 min)</strong></td><td><strong>Engage</strong></td><td>Celebrate! Review all 5 Part Studios in your finished BMO Robot v1.6 document and check zero red errors.</td></tr><tr><td><strong>0:06 – 0:12 (6 min)</strong></td><td><strong>Explain</strong></td><td>Tool Spotlight: Binary STL Export (Millimeter Units) and Zero-Support 3D-Printing Orientation.</td></tr><tr><td><strong>0:12 – 0:28 (16 min)</strong></td><td><strong>Elaborate</strong></td><td>Export all 5 Part Studios as Binary STLs, verify bed placement in your slicer (OrcaSlicer/PrusaSlicer/Cura), and review the M3 screw + glue assembly sequence.</td></tr><tr><td><strong>0:28 – 0:40 (12 min)</strong></td><td><strong>Evaluate</strong></td><td>Complete the Master Engineering Verification Checklist and STEM Design Rubric reflection.</td></tr></tbody></table>
+        </details>
+      </section>
 
-    <!-- EVALUATE -->
-    <section class="card" id="evaluate">
-      <h2><span class="phase-pill">Evaluate • 5 min</span> STEM Design Rubric &amp; Reflection</h2>
-      <table>
-        <thead>
-          <tr><th>Criterion</th><th>Developing (2)</th><th>Proficient (3)</th><th>Exemplary (4)</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Measurement &amp; Clearance</strong><br /><small>NGSS MS-ETS1-1</small></td>
-            <td>Some dimensions accurate; missing clearance on cutouts or holder.</td>
-            <td>All real hardware measured with +1 to +2 mm clearance applied.</td>
-            <td>Accurate CAD numbers + explains why clearance prevents fit failure.</td>
-          </tr>
-          <tr>
-            <td><strong>Onshape 3D Modeling</strong><br /><small>ISTE 1.4a</small></td>
-            <td>Body extruded &amp; shelled, but cutouts or fillets incomplete.</td>
-            <td>Completed Sketch, Extrude (Add/Remove), Fillet, and Shell cleanly.</td>
-            <td>Zero errors across all 3 Part Studios with clean, organized features.</td>
-          </tr>
-          <tr>
-            <td><strong>3D Print &amp; Assembly Readiness</strong><br /><small>NGSS MS-ETS1-4</small></td>
-            <td>Buttons created, but missing power notch or sound vents.</td>
-            <td>Separate glue-on buttons, clean power notch, and sound vents exported.</td>
-            <td>All STLs verified in millimeters with clear assembly plan.</td>
-          </tr>
-        </tbody>
-      </table>
-      <h3>Exit Reflection Questions</h3>
-      <ol>
-        <li>Why did we make the bottom speakerphone ring <strong>82 mm</strong> wide when the real Kaysuda SP100U is <strong>80 mm</strong>?</li>
-        <li>Why is it better to design BMO's decorative buttons in a <strong>separate Part Studio</strong> and glue them on after printing?</li>
-        <li>How do the front floppy slot and side vent holes improve how our robot's speakerphone works?</li>
-      </ol>
-    </section>
+      <section class="card">
+        <h2><span class="phase-pill" style="background:#dbeafe;color:#1e3a8a;border-color:#93c5fd;">Tool Spotlight</span> Onshape Tools Taught in Lesson 8</h2>
+        <div class="tool-grid"><div class="tool-card">
+          <div class="tool-head"><strong>Export -&gt; Binary STL</strong><span class="shortcut">Right-click Part -&gt; Export...</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Converts your parametric CAD solid into a 3D-printable triangle mesh (.stl) for slicers.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Exports all 5 Part Studios in exact Millimeter units so zero scaling is needed in OrcaSlicer.</p>
+        </div><div class="tool-card">
+          <div class="tool-head"><strong>Zero-Support Orientation</strong><span class="shortcut">3D Slicer &#x27;Lay on Face&#x27;</span></div>
+          <p class="tool-fn"><strong>Main Function:</strong> Places each part&#x27;s largest flat surface onto the build plate so nothing prints in mid-air.</p>
+          <p class="tool-use"><strong>On Our BMO:</strong> Guarantees crisp prints, zero support scars, and fast classroom print times!</p>
+        </div></div>
+      </section>
 
-    <!-- SOURCES -->
-    <section class="card" id="sources">
-      <h2>Image Sources &amp; References</h2>
-      <ul>
-        <li><strong>Onshape Screenshots (Steps 1–15):</strong> Captured live from <a href="https://cad.onshape.com" target="_blank" rel="noopener">Onshape</a> and annotated for educational instruction.</li>
-        <li><strong>Digital Caliper Photo:</strong> Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Digital_caliper.jpg" target="_blank" rel="noopener">File:Digital_caliper.jpg</a>.</li>
-        <li><strong>Raspberry Pi 3 Photo:</strong> Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_3_(24651527564).png" target="_blank" rel="noopener">File:Raspberry_Pi_3_(24651527564).png</a>.</li>
-        <li><strong>MPI3508 3.5" HDMI Display-B V1.2 Datasheet:</strong> <a href="http://www.lcdwiki.com/3.5inch_HDMI_Display-B" target="_blank" rel="noopener">LCD-Wiki 3.5inch HDMI Display-B</a>.</li>
-      </ul>
-    </section>
-  </main>
+      <section class="card output-card">
+        <div class="output-tag">TARGET OUTPUT PREVIEW — Know What You Are Designing Before You Click!</div>
+        <div class="shot-wrap"><img src="images/l8_02_complete_v16_assembly_guide.png" alt="Lesson 8 Target Output" /></div>
+        <p class="output-cap">Lesson 8 Master Manufacturing &amp; Assembly Guide — Zero-Support Bed Orientation, Glue &amp; Peg Limbs, and 8x M3 Screw Enclosure Assembly!</p>
+      </section>
+
+      
+      
+        <section class="card">
+          <h2><span class="phase-pill gold">Group A — Export All 5 Part Studios as Binary STL (Millimeter)</span></h2>
+          
+          
+            <article class="step-card">
+              <div class="step-header">
+                <h3 class="step-title">Step 8.1 — Export Each Part Studio as Binary STL in Millimeters</h3>
+                <label class="done-toggle"><input type="checkbox" class="step-check" /> Done</label>
+              </div>
+              <div class="shot-wrap"><img src="images/l8_01_export_stl.png" alt="Step 8.1" /></div>
+              <div class="step-body">
+                <h4>Step-by-Step Instructions</h4>
+                <ol><li>Open Part Studio 1, right-click Part 1 in the bottom-left Parts list, and click Export...</li><li>Set Format = STL, STL Format = Binary, Units = Millimeter, Resolution = Medium (or Fine), and click Export.</li><li>Repeat for Part Studio 2 (Front Plate), Part Studio 3 (Back Cover), Part Studio 4 (Keys &amp; B M O — print 2 sets of B M O in black!), and Part Studio 5 (4 Sitting Limbs).</li></ol>
+                <h4>Parameters to Edit / Enter</h4>
+                <table>
+                  <thead><tr><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead>
+                  <tbody><tr><td><strong>Format / STL Format</strong></td><td><code class='param'>STL / Binary</code></td><td>Compact, fast-loading industry standard for all 3D slicers</td></tr><tr><td><strong>Export Units</strong></td><td><code class='param'>Millimeter</code></td><td>CRITICAL! Wrong units (inch/meter) will make BMO tiny or giant</td></tr><tr><td><strong>Recommended Slicer</strong></td><td><code class='param'>0.20 mm layer • 3 walls • 15% gyroid • Supports OFF</code></td><td>Every single v1.6 part prints cleanly with ZERO supports!</td></tr><tr><td><strong>Assembly Hardware</strong></td><td><code class='param'>8x M3 x 10 mm screws + CA/craft glue</code></td><td>4x M3 for Front Plate + 4x M3 for Back Cover</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+        </section>
+
+      <section class="card">
+        <h2><span class="phase-pill">Evaluate</span> Lesson 8 Exit Verification Checklist</h2>
+        <ul class="exit-list"><li>All 5 Part Studios exported as Binary STL in Millimeter units with zero errors.</li><li>Every part lies flat on its zero-support face inside my 3D slicer.</li><li>I know the exact assembly order: glue keys/letters -&gt; peg limbs -&gt; mount MPI3508+Pi on Front Plate -&gt; 4x M3 Front -&gt; drop vertical SP100U facing BACK -&gt; 4x M3 Back Cover!</li></ul>
+        <div class="cta-row"><a class="cta-btn" style="text-decoration:none;" href="https://cad.onshape.com/documents/8c3df30f8e36d8c45bb5f964/w/4d77afe2e17e364658c6e852/e/f7d86f574b3acf9b045c6a3b" target="_blank" rel="noopener">Open Completed Model in Onshape ↗</a></div>
+      </section>
+    </div></main>
 </div>
 
-<div id="lightbox" title="Click anywhere to close"><img id="lightboxImg" alt="Zoomed tutorial step" /></div>
-
-<footer>
-  Project-Based Learning: Designing and Building BMO Robot — Part 1 (3D CAD Design in Onshape)
-</footer>
+<div id="lightbox" title="Click anywhere to close"><img id="lightboxImg" alt="Zoomed slide" /></div>
+<footer>Project-Based Learning: Designing and Building BMO Robot (v1.6) • 8 × 40-Min Onshape STEM Curriculum</footer>
 
 <script>
-  // Interactive student progress tracker (saved locally in browser)
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panes = document.querySelectorAll('.lesson-pane');
+  const navLinks = document.querySelectorAll('#sideNav a');
+  function showLesson(id) {
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.target === id));
+    panes.forEach(p => p.classList.toggle('active', p.id === id));
+    navLinks.forEach(a => a.classList.toggle('active', a.dataset.lesson === id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabBtns.forEach(b => b.addEventListener('click', () => showLesson(b.dataset.target)));
+  navLinks.forEach(a => a.addEventListener('click', e => { e.preventDefault(); showLesson(a.dataset.lesson); }));
+  document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => showLesson(b.dataset.jump)));
+  if (location.hash && /^#lesson-[1-8]$/.test(location.hash)) showLesson(location.hash.slice(1));
+  else navLinks[0].classList.add('active');
+
   const checks = Array.from(document.querySelectorAll('.step-check'));
   const bar = document.getElementById('progressBar');
   const label = document.getElementById('progressLabel');
-  const STORAGE_KEY = 'bmo_pbl_part1_progress';
-
-  function loadProgress() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      checks.forEach((cb, i) => {
-        cb.checked = Boolean(saved[i]);
-        cb.closest('.step-card').classList.toggle('completed', cb.checked);
-      });
-    } catch (_) {}
-    updateProgress();
-  }
-
+  const KEY = 'bmo_pbl_v16_progress';
   function updateProgress() {
     const done = checks.filter(c => c.checked).length;
     const pct = Math.round((done / checks.length) * 100);
     bar.style.width = pct + '%';
     label.textContent = `${done} / ${checks.length} Steps Completed (${pct}%)`;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(checks.map(c => c.checked)));
-    } catch (_) {}
+    try { localStorage.setItem(KEY, JSON.stringify(checks.map(c => c.checked))); } catch (_) {}
   }
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    checks.forEach((cb, i) => { cb.checked = Boolean(saved[i]); cb.closest('.step-card').classList.toggle('completed', cb.checked); });
+  } catch (_) {}
+  updateProgress();
+  checks.forEach(cb => cb.addEventListener('change', () => { cb.closest('.step-card').classList.toggle('completed', cb.checked); updateProgress(); }));
 
-  checks.forEach(cb => {
-    cb.addEventListener('change', () => {
-      cb.closest('.step-card').classList.toggle('completed', cb.checked);
-      updateProgress();
-    });
-  });
-  loadProgress();
-
-  // Click-to-zoom lightbox on all tutorial screenshots & diagrams
-  const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightboxImg');
-  document.querySelectorAll('.shot-wrap img, figure img').forEach(img => {
-    img.addEventListener('click', () => {
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lb.classList.add('open');
-    });
+  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.shot-wrap img, figure img, .output-banner img').forEach(img => {
+    img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
   });
   lb.addEventListener('click', () => lb.classList.remove('open'));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') lb.classList.remove('open');
-  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 </script>
 </body>
 </html>
